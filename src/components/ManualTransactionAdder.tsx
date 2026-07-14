@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Plus, HelpCircle, Loader2, Calendar, CheckCircle } from 'lucide-react';
+import { useCustomAlert } from '../context/CustomAlertContext';
 
 interface ManualTransactionAdderProps {
   userId: string;
@@ -7,6 +8,7 @@ interface ManualTransactionAdderProps {
 }
 
 export default function ManualTransactionAdder({ userId, onTransactionAdded }: ManualTransactionAdderProps) {
+  const { showAlert } = useCustomAlert();
   const [merchant, setMerchant] = useState('OPENAI *CHATGPT PLUS');
   const [amount, setAmount] = useState('20.00');
   const [date, setDate] = useState(new Date().toISOString().split('T')[0]);
@@ -42,7 +44,7 @@ export default function ManualTransactionAdder({ userId, onTransactionAdded }: M
       }
     } catch (err) {
       console.error(err);
-      alert("Failed to inject manual sandbox transaction.");
+      showAlert("Failed to inject manual sandbox transaction.", { type: 'error', title: 'SANDBOX ERROR' });
     } finally {
       setLoading(false);
     }

@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Shield, ArrowRight, Loader2, Lock } from 'lucide-react';
 import { LinkedAccount } from '../types';
+import { useCustomAlert } from '../context/CustomAlertContext';
 
 declare global {
   interface Window {
@@ -39,6 +40,7 @@ const loadPlaidScript = (): Promise<void> => {
 };
 
 export default function PlaidLinkSimulator({ userId, onSuccess, onClose }: PlaidLinkSimulatorProps) {
+  const { showAlert } = useCustomAlert();
   const [step, setStep] = useState<'bank_select' | 'credentials' | 'analyzing' | 'success'>('bank_select');
   const [selectedBank, setSelectedBank] = useState<string>('');
   const [username, setUsername] = useState('user_good');
@@ -135,7 +137,7 @@ export default function PlaidLinkSimulator({ userId, onSuccess, onClose }: Plaid
             }
           } catch (exchangeErr: any) {
             console.error("Exchange error:", exchangeErr);
-            alert("Plaid Link exchange failed: " + exchangeErr.message);
+            showAlert("Plaid Link exchange failed: " + exchangeErr.message, { type: 'error', title: 'PLAID LINK ERROR' });
             setStep('bank_select');
           }
         },
@@ -149,7 +151,7 @@ export default function PlaidLinkSimulator({ userId, onSuccess, onClose }: Plaid
 
     } catch (err: any) {
       console.error("Plaid Link error:", err);
-      alert("Plaid Link Error: " + err.message);
+      showAlert("Plaid Link Error: " + err.message, { type: 'error', title: 'PLAID SDK ERROR' });
       setStep('bank_select');
     }
   };
@@ -185,14 +187,14 @@ export default function PlaidLinkSimulator({ userId, onSuccess, onClose }: Plaid
           setLinkedAcc(data.linkedAccount);
           setStep('success');
         } else {
-          alert("Connection error: " + (data.error || "Unknown"));
+          showAlert("Connection error: " + (data.error || "Unknown"), { type: 'error', title: 'CONNECTION ERROR' });
           setStep('bank_select');
         }
       }, 7000);
 
     } catch (err) {
       console.error(err);
-      alert("Failed to connect to simulation backend.");
+      showAlert("Failed to connect to simulation backend.", { type: 'error', title: 'SIMULATION ERROR' });
       setStep('bank_select');
     }
   };

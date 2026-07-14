@@ -21,6 +21,7 @@ import {
 } from 'lucide-react';
 
 import { User, LinkedAccount, DetectedSubscription, AlertNotification } from './types';
+import { useCustomAlert } from './context/CustomAlertContext';
 import PlaidLinkSimulator from './components/PlaidLinkSimulator';
 import SubscriptionList from './components/SubscriptionList';
 import SubscriptionDetail from './components/SubscriptionDetail';
@@ -29,6 +30,7 @@ import ManualTransactionAdder from './components/ManualTransactionAdder';
 import UpgradePaywall from './components/UpgradePaywall';
 
 export default function App() {
+  const { showAlert } = useCustomAlert();
   const [user, setUser] = useState<User | null>(null);
   const [accounts, setAccounts] = useState<LinkedAccount[]>([]);
   const [subscriptions, setSubscriptions] = useState<DetectedSubscription[]>([]);
@@ -122,7 +124,7 @@ export default function App() {
       }
     } catch (err) {
       console.error(err);
-      alert("Failed to login simulated user.");
+      showAlert("Failed to login simulated user.", { type: 'error', title: 'AUTHENTICATION ERROR' });
     } finally {
       setAuthLoading(false);
     }
@@ -226,7 +228,7 @@ export default function App() {
       if (data.success) {
         setUser(data.user);
         setShowPaywall(false);
-        alert("🎉 Congratulations! You have upgraded to Bill Auditor Pro. AI Cancellation Scripts are now fully unlocked.");
+        showAlert("🎉 Congratulations! You have upgraded to Bill Auditor Pro. AI Cancellation Scripts are now fully unlocked.", { type: 'success', title: 'UPGRADE SUCCESS' });
         await refreshData(user.id);
       }
     } catch (err) {

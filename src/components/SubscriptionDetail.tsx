@@ -14,6 +14,7 @@ import {
   X
 } from 'lucide-react';
 import { DetectedSubscription, CancellationGuide } from '../types';
+import { useCustomAlert } from '../context/CustomAlertContext';
 import PriceHistoryChart from './PriceHistoryChart';
 
 interface SubscriptionDetailProps {
@@ -59,6 +60,7 @@ export default function SubscriptionDetail({
   onClose,
   onUpgradePrompt
 }: SubscriptionDetailProps) {
+  const { showAlert } = useCustomAlert();
   const isUtility = subscription.category === 'utilities';
   const isTransactional = ["mcdonald", "starbucks", "kfc", "sweetgreen", "blue bottle", "cafe", "restaurant", "food", "dining", "coffee", "target", "costco", "walmart", "grocery", "safeway", "supermarket", "retail", "shop", "boutique", "market", "uber", "lyft", "airline", "airways", "flight", "hotel", "motel", "travel", "transit", "taxi"].some(keyword => subscription.merchant_normalized.toLowerCase().includes(keyword));
   const reasonsList = isUtility ? UTILITY_REASONS : (isTransactional ? TRANSACTIONAL_REASONS : CANCEL_REASONS);
@@ -125,7 +127,7 @@ export default function SubscriptionDetail({
       }
     } catch (err) {
       console.error(err);
-      alert("AI failed to draft cancellation script. Check key.");
+      showAlert("AI failed to draft cancellation script. Check key.", { type: 'error', title: 'AI GENERATION ERROR' });
     } finally {
       setLoadingScript(false);
     }
