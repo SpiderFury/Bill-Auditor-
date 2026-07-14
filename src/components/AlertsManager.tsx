@@ -71,6 +71,10 @@ export default function AlertsManager({
                   className={`absolute left-[-4.5px] top-1.5 w-2 h-2 rounded-full border ${
                     alert.read 
                       ? 'bg-[#0e0e10] border-zinc-700' 
+                      : alert.type === 'price_increase'
+                      ? 'bg-red-500 border-red-500 shadow-[0_0_8px_rgba(239,68,68,0.4)] animate-pulse'
+                      : alert.type === 'price_decrease'
+                      ? 'bg-emerald-500 border-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.4)] animate-pulse'
                       : 'bg-[#d97706] border-[#d97706] shadow-[0_0_8px_rgba(217,119,6,0.4)] animate-pulse'
                   }`} 
                 />
@@ -79,12 +83,30 @@ export default function AlertsManager({
                 <div className="flex justify-between items-start gap-3">
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2">
-                      <span className="text-xs font-bold text-zinc-200 font-sans">
+                      <span className={`text-xs font-bold font-sans ${
+                        alert.read 
+                          ? 'text-zinc-400' 
+                          : alert.type === 'price_increase'
+                          ? 'text-red-400'
+                          : alert.type === 'price_decrease'
+                          ? 'text-emerald-400'
+                          : 'text-zinc-200'
+                      }`}>
                         {alert.title}
                       </span>
                       {!alert.read && (
-                        <span className="text-[8px] bg-[#d97706]/10 text-[#d97706] border border-[#d97706]/30 font-mono font-bold px-1 rounded-sm uppercase">
-                          UNREAD
+                        <span className={`text-[8px] font-mono font-bold px-1 rounded-sm uppercase border ${
+                          alert.type === 'price_increase'
+                            ? 'bg-red-950/20 border-red-500/30 text-red-400'
+                            : alert.type === 'price_decrease'
+                            ? 'bg-emerald-950/20 border-emerald-500/30 text-emerald-400'
+                            : 'bg-[#d97706]/10 border-[#d97706]/30 text-[#d97706]'
+                        }`}>
+                          {alert.type === 'price_increase'
+                            ? 'HIKE'
+                            : alert.type === 'price_decrease'
+                            ? 'DECREASE'
+                            : 'NEW'}
                         </span>
                       )}
                     </div>

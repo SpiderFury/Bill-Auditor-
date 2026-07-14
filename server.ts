@@ -308,6 +308,14 @@ function generateMockTransactions(institution: string): any[] {
       day: 1
     },
     {
+      raw: "CURSOR AI SUBSCRIPTION",
+      baseAmount: 20.00,
+      newAmount: 10.00, // Price decrease!
+      category: "ai_tools",
+      cadence: "monthly",
+      day: 10
+    },
+    {
       raw: "PERPLEXITY AI PREMIUM",
       baseAmount: 20.00,
       newAmount: 20.00,
@@ -533,6 +541,7 @@ function detectSubscriptions(userId: string, transactions: any[]): { subscriptio
     // Detect Price Changes!
     const uniqueAmounts = Array.from(new Set(txs.map((t) => t.amount)));
     let priceHiked = false;
+    let priceDecreased = false;
     let oldAmount = latestAmount;
 
     if (uniqueAmounts.length > 1) {
@@ -541,6 +550,9 @@ function detectSubscriptions(userId: string, transactions: any[]): { subscriptio
       
       if (latestAmount > prevAvg + 0.50) {
         priceHiked = true;
+        oldAmount = previousCharges[previousCharges.length - 1].amount;
+      } else if (latestAmount < prevAvg - 0.50) {
+        priceDecreased = true;
         oldAmount = previousCharges[previousCharges.length - 1].amount;
       }
     }
@@ -567,8 +579,24 @@ function detectSubscriptions(userId: string, transactions: any[]): { subscriptio
         id: `alert-${subId}-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
         user_id: userId,
         type: 'price_increase',
-        title: `Price Change Detected!`,
-        message: `Your ${merchant} bill changed from $${oldAmount.toFixed(2)} to $${latestAmount.toFixed(2)}.`,
+        title: `Price Hike Detected!`,
+        message: `Your ${merchant} bill increased from $${oldAmount.toFixed(2)} to $${latestAmount.toFixed(2)}.`,
+        date: new Date().toISOString(),
+        read: false,
+        meta: {
+          subscription_id: subId,
+          merchant,
+          old_amount: oldAmount,
+          new_amount: latestAmount
+        }
+      });
+    } else if (priceDecreased) {
+      alerts.push({
+        id: `alert-${subId}-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+        user_id: userId,
+        type: 'price_decrease',
+        title: `Price Decrease Detected!`,
+        message: `Your ${merchant} bill decreased from $${oldAmount.toFixed(2)} to $${latestAmount.toFixed(2)}.`,
         date: new Date().toISOString(),
         read: false,
         meta: {

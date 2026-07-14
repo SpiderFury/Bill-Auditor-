@@ -60,7 +60,7 @@ export interface CancellationGuide {
 export interface AlertNotification {
   id: string;
   user_id: string;
-  type: 'price_increase' | 'new_subscription' | 'upcoming_charge';
+  type: 'price_increase' | 'price_decrease' | 'new_subscription' | 'upcoming_charge';
   title: string;
   message: string;
   date: string;

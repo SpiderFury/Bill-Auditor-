@@ -28,6 +28,8 @@ import SubscriptionDetail from './components/SubscriptionDetail';
 import AlertsManager from './components/AlertsManager';
 import ManualTransactionAdder from './components/ManualTransactionAdder';
 import UpgradePaywall from './components/UpgradePaywall';
+import LandingPage from './components/LandingPage';
+import ProfileModal from './components/ProfileModal';
 
 export default function App() {
   const { showAlert } = useCustomAlert();
@@ -41,10 +43,12 @@ export default function App() {
   const [loading, setLoading] = useState(true);
   const [showPlaid, setShowPlaid] = useState(false);
   const [showPaywall, setShowPaywall] = useState(false);
+  const [showProfile, setShowProfile] = useState(false);
   const [mobileSim, setMobileSim] = useState(false); // Toggle between mobile simulator and responsive bento grid
   const [emailInput, setEmailInput] = useState('');
   const [authLoading, setAuthLoading] = useState(false);
   const [disconnectingId, setDisconnectingId] = useState<string | null>(null);
+  const [showLogin, setShowLogin] = useState(false);
 
   // Fetch initial profile and assets
   useEffect(() => {
@@ -245,6 +249,9 @@ export default function App() {
       console.error("Failed to call backend logout:", err);
     }
     setUser(null);
+    setShowLogin(false);
+    setEmailInput('');
+    setShowProfile(false);
     setAccounts([]);
     setSubscriptions([]);
     setAlerts([]);
@@ -424,12 +431,21 @@ export default function App() {
 
             {user && (
               <div className="flex items-center gap-2 bg-[#121214] border border-zinc-800 p-1.5 pl-3 rounded-sm">
+                {/* Profile/Account Icon Button */}
+                <button
+                  onClick={() => setShowProfile(true)}
+                  className="p-1.5 bg-[#161619] hover:bg-zinc-800 border border-zinc-800 hover:border-zinc-700 text-[#d97706] hover:text-amber-500 rounded-sm transition-colors cursor-pointer"
+                  title="View Profile / Account Details"
+                >
+                  <UserIcon className="w-3.5 h-3.5" />
+                </button>
+
                 <div className="text-right">
                   <div className="text-[10px] font-bold text-zinc-300 font-mono truncate max-w-[120px]">
                     {user.email}
                   </div>
                   <button
-                    onClick={() => setShowPaywall(true)}
+                    onClick={() => setShowProfile(true)}
                     className="text-[9px] font-bold uppercase text-[#d97706] tracking-wider hover:underline block cursor-pointer font-mono"
                   >
                     TIER: {user.subscription_tier === 'paid' ? 'PRO PAID' : 'STANDARD'}
@@ -453,54 +469,64 @@ export default function App() {
         
         {/* Unauthenticated Mock Login Gate */}
         {!user ? (
-          <div className="max-w-md mx-auto bg-[#121214] border border-zinc-800 rounded-sm p-6 text-center mt-12 space-y-6">
-            <div className="w-12 h-12 bg-[#d97706] rounded-sm flex items-center justify-center text-black text-sm font-mono font-bold mx-auto">
-              AUD
-            </div>
-
-            <div>
-              <h3 className="text-sm font-bold text-zinc-100 uppercase tracking-widest font-mono">Audit Terminal Access</h3>
-              <p className="text-[11px] text-zinc-500 mt-1 max-w-[280px] mx-auto leading-relaxed font-mono">
-                Log in securely to start auditing your transaction streams, managing AI software sprawl, and generating automated cancellation scripts.
-              </p>
-            </div>
-
-            <form onSubmit={handleAuth} className="space-y-4">
-              <div className="text-left">
-                <label className="block text-[9px] font-bold text-zinc-400 uppercase tracking-wider mb-1 font-mono">
-                  Auditor / User Email
-                </label>
-                <input
-                  type="email"
-                  required
-                  placeholder="example@gmail.com"
-                  value={emailInput}
-                  onChange={(e) => setEmailInput(e.target.value)}
-                  className="w-full px-3 py-2 bg-[#161619] border border-zinc-800 rounded-sm text-xs font-mono text-zinc-200 focus:outline-none focus:border-zinc-650"
-                />
+          !showLogin ? (
+            <LandingPage onTryDemo={() => setShowLogin(true)} />
+          ) : (
+            <div className="max-w-md mx-auto bg-[#121214] border border-zinc-800 rounded-sm p-6 text-center mt-12 space-y-6 relative">
+              <button 
+                onClick={() => setShowLogin(false)}
+                className="absolute top-4 left-4 text-[10px] font-mono text-[#d97706] hover:text-amber-500 transition-colors uppercase cursor-pointer flex items-center gap-1"
+              >
+                &larr; BACK
+              </button>
+              <div className="w-12 h-12 bg-[#d97706] rounded-sm flex items-center justify-center text-black text-sm font-mono font-bold mx-auto mt-2">
+                AUD
               </div>
 
-              <button
-                type="submit"
-                disabled={authLoading}
-                className="w-full py-2.5 bg-[#d97706] hover:bg-amber-600 disabled:bg-zinc-800 text-black rounded-sm text-xs font-bold font-mono uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 cursor-pointer"
-              >
-                {authLoading ? (
-                  <>
-                    <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                    <span>LAUNCHING SIMULATION TERMINAL...</span>
-                  </>
-                ) : (
-                  <span>LAUNCH LIVE AUDIT SESSION</span>
-                )}
-              </button>
-            </form>
+              <div>
+                <h3 className="text-sm font-bold text-zinc-100 uppercase tracking-widest font-mono">Audit Terminal Access</h3>
+                <p className="text-[11px] text-zinc-500 mt-1 max-w-[280px] mx-auto leading-relaxed font-mono">
+                  Log in securely to start auditing your transaction streams, managing AI software sprawl, and generating automated cancellation scripts.
+                </p>
+              </div>
 
-            <div className="bg-[#161619] p-3 rounded-sm border border-zinc-800 text-[10px] text-zinc-500 leading-normal flex items-start gap-1.5 text-left font-mono">
-              <Info className="w-3.5 h-3.5 text-zinc-500 shrink-0 mt-0.5" />
-              <span>Enter any testing email to get started, then connect a bank account to generate your audit trail. No real bank required in Sandbox mode.</span>
+              <form onSubmit={handleAuth} className="space-y-4">
+                <div className="text-left">
+                  <label className="block text-[9px] font-bold text-zinc-400 uppercase tracking-wider mb-1 font-mono">
+                    Auditor / User Email
+                  </label>
+                  <input
+                    type="email"
+                    required
+                    placeholder="example@gmail.com"
+                    value={emailInput}
+                    onChange={(e) => setEmailInput(e.target.value)}
+                    className="w-full px-3 py-2 bg-[#161619] border border-zinc-800 rounded-sm text-xs font-mono text-zinc-200 focus:outline-none focus:border-zinc-650"
+                  />
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={authLoading}
+                  className="w-full py-2.5 bg-[#d97706] hover:bg-amber-600 disabled:bg-zinc-800 text-black rounded-sm text-xs font-bold font-mono uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+                >
+                  {authLoading ? (
+                    <>
+                      <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                      <span>LAUNCHING SIMULATION TERMINAL...</span>
+                    </>
+                  ) : (
+                    <span>LAUNCH LIVE AUDIT SESSION</span>
+                  )}
+                </button>
+              </form>
+
+              <div className="bg-[#161619] p-3 rounded-sm border border-zinc-800 text-[10px] text-zinc-500 leading-normal flex items-start gap-1.5 text-left font-mono">
+                <Info className="w-3.5 h-3.5 text-zinc-500 shrink-0 mt-0.5" />
+                <span>Enter any testing email to get started, then connect a bank account to generate your audit trail. No real bank required in Sandbox mode.</span>
+              </div>
             </div>
-          </div>
+          )
         ) : (
           
           /* Authenticated Dashboard Panel */
@@ -649,6 +675,16 @@ export default function App() {
               />
             </motion.div>
           </div>
+        )}
+
+        {/* Profile/Account Modal */}
+        {showProfile && user && (
+          <ProfileModal
+            user={user}
+            accounts={accounts}
+            onClose={() => setShowProfile(false)}
+            onUpgradePrompt={() => setShowPaywall(true)}
+          />
         )}
       </AnimatePresence>
     </div>

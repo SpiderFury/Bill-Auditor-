@@ -172,8 +172,11 @@ export default function SubscriptionList({ subscriptions, onSelect, selectedSubI
             const isAI = sub.category === 'ai_tools';
             
             // Check if price changed vs history
-            const hasPriceHike = sub.price_history && sub.price_history.length > 1 && 
+            const hasPriceIncrease = sub.price_history && sub.price_history.length > 1 && 
               sub.price_history[sub.price_history.length - 1].amount > sub.price_history[sub.price_history.length - 2].amount;
+
+            const hasPriceDecrease = sub.price_history && sub.price_history.length > 1 && 
+              sub.price_history[sub.price_history.length - 1].amount < sub.price_history[sub.price_history.length - 2].amount;
 
             return (
               <motion.div
@@ -199,9 +202,14 @@ export default function SubscriptionList({ subscriptions, onSelect, selectedSubI
                       <span className="text-xs font-bold text-zinc-100 truncate">
                         {sub.merchant_normalized}
                       </span>
-                      {hasPriceHike && (
-                        <span className="px-1 py-0.5 border border-[#d97706] bg-[#d97706]/15 text-[#d97706] text-[8px] font-bold font-mono uppercase rounded-sm animate-pulse">
+                      {hasPriceIncrease && (
+                        <span className="px-1 py-0.5 border border-red-500/50 bg-red-950/20 text-red-400 text-[8px] font-bold font-mono uppercase rounded-sm animate-pulse">
                           HIKE DETECTED
+                        </span>
+                      )}
+                      {hasPriceDecrease && (
+                        <span className="px-1 py-0.5 border border-emerald-500/50 bg-emerald-950/20 text-emerald-400 text-[8px] font-bold font-mono uppercase rounded-sm animate-pulse">
+                          PRICE DECREASE
                         </span>
                       )}
                     </div>
@@ -221,8 +229,12 @@ export default function SubscriptionList({ subscriptions, onSelect, selectedSubI
                 {/* Amount / Action Panel Right */}
                 <div className="flex items-center gap-2 shrink-0">
                   <div className="text-right">
-                    <div className="text-xs font-bold text-zinc-100 font-mono">
-                      ${sub.amount.toFixed(2)}
+                    <div className={`text-xs font-bold font-mono flex items-center justify-end gap-1 ${
+                      hasPriceIncrease ? 'text-red-400' : hasPriceDecrease ? 'text-emerald-400' : 'text-zinc-100'
+                    }`}>
+                      {hasPriceIncrease && <span className="text-[9px]">▲</span>}
+                      {hasPriceDecrease && <span className="text-[9px]">▼</span>}
+                      <span>${sub.amount.toFixed(2)}</span>
                     </div>
                     <div className="text-[9px] font-mono text-zinc-500 uppercase tracking-wider">
                       /{sub.cadence}
