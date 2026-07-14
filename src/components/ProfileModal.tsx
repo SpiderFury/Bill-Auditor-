@@ -39,16 +39,28 @@ export default function ProfileModal({ user, accounts, onClose, onUpgradePrompt 
           </div>
           <div>
             <h3 className="text-xs font-bold uppercase tracking-widest text-[#f4f4f6]">
-              User Account Profile
+              {user.name || "User Account Profile"}
             </h3>
             <p className="text-[10px] text-zinc-500 font-mono">
-              System access configuration
+              {user.name ? "Connected Bank Profile" : "System access configuration"}
             </p>
           </div>
         </div>
 
         {/* Profile Content Details */}
         <div className="py-5 space-y-4 text-xs">
+          {/* Profile Name Row */}
+          {user.name && (
+            <div className="space-y-1">
+              <span className="text-[9px] font-bold text-zinc-500 uppercase tracking-wider block">
+                Account Holder Name
+              </span>
+              <div className="px-3 py-2 bg-zinc-900 border border-zinc-800 text-[#d97706] font-bold font-mono">
+                {user.name}
+              </div>
+            </div>
+          )}
+
           {/* Email Row */}
           <div className="space-y-1">
             <span className="text-[9px] font-bold text-zinc-500 uppercase tracking-wider block">

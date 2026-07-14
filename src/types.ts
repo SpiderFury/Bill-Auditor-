@@ -4,6 +4,7 @@ export interface User {
   auth_provider: string;
   created_at: string;
   subscription_tier: 'free' | 'paid';
+  name?: string;
 }
 
 export interface LinkedAccount {
@@ -14,6 +15,7 @@ export interface LinkedAccount {
   status: 'active' | 'disconnected';
   account_type: string;
   last_four: string;
+  account_holder_name?: string;
 }
 
 export interface Transaction {

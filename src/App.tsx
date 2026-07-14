@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { 
   Shield, 
@@ -78,23 +78,103 @@ export default function App() {
     initApp();
   }, []);
 
+  const isPopStateChange = useRef(false);
+  const isInitial = useRef(true);
+
+  // Sync React state changes to browser history
+  useEffect(() => {
+    if (loading) return; // Wait until initial profile/core data check completes
+
+    if (isPopStateChange.current) {
+      // This state update came from a browser Back/Forward click, so do not push to history
+      isPopStateChange.current = false;
+      return;
+    }
+
+    let view = 'landing';
+    let subId = undefined;
+    if (user) {
+      if (selectedSub) {
+        view = 'detail';
+        subId = selectedSub.id;
+      } else {
+        view = 'dashboard';
+      }
+    } else if (showLogin) {
+      view = 'login';
+    }
+
+    const currentState = window.history.state;
+    const isDifferent = !currentState || currentState.view !== view || currentState.subId !== subId;
+
+    if (isDifferent) {
+      if (isInitial.current) {
+        window.history.replaceState({ view, subId }, '');
+        isInitial.current = false;
+      } else {
+        window.history.pushState({ view, subId }, '');
+      }
+    }
+  }, [user, showLogin, selectedSub, loading]);
+
+  // Listen for browser Back/Forward events (popstate)
+  useEffect(() => {
+    const handlePopState = (event: PopStateEvent) => {
+      const state = event.state;
+      if (!state) return;
+
+      isPopStateChange.current = true;
+
+      if (state.view === 'landing') {
+        setUser(null);
+        setShowLogin(false);
+        setSelectedSub(null);
+      } else if (state.view === 'login') {
+        setUser(null);
+        setShowLogin(true);
+        setSelectedSub(null);
+      } else if (state.view === 'dashboard') {
+        setShowLogin(false);
+        setSelectedSub(null);
+      } else if (state.view === 'detail') {
+        setShowLogin(false);
+        if (state.subId) {
+          const found = subscriptions.find(s => s.id === state.subId);
+          if (found) {
+            setSelectedSub(found);
+          } else {
+            setSelectedSub(prev => (prev && prev.id === state.subId ? prev : null));
+          }
+        }
+      }
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, [subscriptions]);
+
   const refreshData = async (userId: string) => {
     try {
-      const [accRes, subRes, alertRes] = await Promise.all([
+      const [accRes, subRes, alertRes, userRes] = await Promise.all([
         fetch(`/api/plaid/accounts?userId=${userId}`),
         fetch(`/api/subscriptions?userId=${userId}`),
-        fetch(`/api/alerts?userId=${userId}`)
+        fetch(`/api/alerts?userId=${userId}`),
+        fetch(`/api/auth/current?userId=${encodeURIComponent(userId)}`)
       ]);
 
-      const [accData, subData, alertData] = await Promise.all([
+      const [accData, subData, alertData, userData] = await Promise.all([
         accRes.json(),
         subRes.json(),
-        alertRes.json()
+        alertRes.json(),
+        userRes.json()
       ]);
 
       setAccounts(accData.accounts || []);
       setSubscriptions(subData.subscriptions || []);
       setAlerts(alertData.alerts || []);
+      if (userData.user) {
+        setUser(userData.user);
+      }
       
       // Update selected subscription to stay fresh if already opened
       if (selectedSub) {
@@ -441,8 +521,8 @@ export default function App() {
                 </button>
 
                 <div className="text-right">
-                  <div className="text-[10px] font-bold text-zinc-300 font-mono truncate max-w-[120px]">
-                    {user.email}
+                  <div className="text-[10px] font-bold text-zinc-300 font-mono truncate max-w-[120px]" title={user.name ? `${user.name} (${user.email})` : user.email}>
+                    {user.name || user.email}
                   </div>
                   <button
                     onClick={() => setShowProfile(true)}

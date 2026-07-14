@@ -17,13 +17,23 @@ interface PlaidLinkSimulatorProps {
 }
 
 const POPULAR_BANKS = [
-  { name: 'Chase Bank', logo: '🏦' },
-  { name: 'Wells Fargo', logo: '🐎' },
-  { name: 'Bank of America', logo: '🇺🇸' },
-  { name: 'Silicon Valley Bank', logo: '⚡' },
-  { name: 'Capital One', logo: '🛡️' },
-  { name: 'Fidelity', logo: '🌲' }
+  { name: 'Chase Bank' },
+  { name: 'Wells Fargo' },
+  { name: 'Bank of America' },
+  { name: 'Silicon Valley Bank' },
+  { name: 'Capital One' },
+  { name: 'Fidelity' }
 ];
+
+const getBankInitials = (name: string): string => {
+  if (name.toLowerCase().includes('chase')) return 'CH';
+  if (name.toLowerCase().includes('wells')) return 'WF';
+  if (name.toLowerCase().includes('america')) return 'BA';
+  if (name.toLowerCase().includes('silicon')) return 'SV';
+  if (name.toLowerCase().includes('capital')) return 'CO';
+  if (name.toLowerCase().includes('fidelity')) return 'FI';
+  return name.substring(0, 2).toUpperCase();
+};
 
 const loadPlaidScript = (): Promise<void> => {
   return new Promise((resolve, reject) => {
@@ -278,9 +288,11 @@ export default function PlaidLinkSimulator({ userId, onSuccess, onClose }: Plaid
                   <button
                     key={bank.name}
                     onClick={() => handleSelectBank(bank.name)}
-                    className="flex flex-col items-start p-3 bg-[#161619] hover:bg-[#1c1c20] hover:border-[#d97706] transition-all rounded-sm border border-zinc-800 text-left cursor-pointer"
+                    className="flex flex-col items-start p-3.5 bg-[#161619] hover:bg-[#1c1c20] hover:border-[#d97706] transition-all rounded-sm border border-zinc-800 text-left cursor-pointer group"
                   >
-                    <span className="text-xl mb-1">{bank.logo}</span>
+                    <div className="w-8 h-8 rounded-sm bg-zinc-950 border border-zinc-800 flex items-center justify-center text-[10px] font-bold font-mono text-[#d97706] group-hover:text-amber-400 group-hover:border-amber-600/30 transition-colors mb-2.5 shrink-0">
+                      {getBankInitials(bank.name)}
+                    </div>
                     <span className="text-xs font-bold text-zinc-300 font-mono uppercase">{bank.name}</span>
                     <span className="text-[9px] text-zinc-500 font-mono uppercase mt-0.5">
                       {isConfigured ? 'Plaid Core' : 'Simulator'}
@@ -306,7 +318,9 @@ export default function PlaidLinkSimulator({ userId, onSuccess, onClose }: Plaid
             className="space-y-4"
           >
             <div className="flex items-center gap-2.5 pb-2 border-b border-zinc-800">
-              <span className="text-xl">🏦</span>
+              <div className="w-8 h-8 rounded-sm bg-zinc-950 border border-zinc-800 flex items-center justify-center text-[10px] font-bold font-mono text-[#d97706] shrink-0">
+                {getBankInitials(selectedBank)}
+              </div>
               <div>
                 <h4 className="text-xs font-bold uppercase text-zinc-200 font-mono">{selectedBank}</h4>
                 <span className="text-[9px] uppercase font-bold text-[#d97706] tracking-wider font-mono">Sandbox Authorize Gate</span>

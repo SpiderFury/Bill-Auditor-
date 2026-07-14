@@ -725,11 +725,21 @@ app.post("/api/auth/update-tier", (req, res) => {
 
 // 2. Plaid Simulated Link API
 app.post("/api/plaid/link", (req, res) => {
-  const { userId, institutionName } = req.body;
+  const { userId, institutionName, username } = req.body;
   if (!userId) return res.status(400).json({ error: "userId is required" });
 
   const db = loadDb();
   
+  const usernameParam = username || "user_good";
+  let accountHolderName = "Avinash";
+  if (usernameParam.toLowerCase() !== "user_good" && usernameParam.toLowerCase() !== "user_good_hikes") {
+    accountHolderName = usernameParam
+      .trim()
+      .split(/[-_]+/)
+      .map((word: string) => word.charAt(0).toUpperCase() + word.slice(1))
+      .join(' ');
+  }
+
   const accountId = `acc-${institutionName.toLowerCase().replace(/\s+/g, "-")}`;
   const linkedAccount = {
     id: accountId,
@@ -738,7 +748,8 @@ app.post("/api/plaid/link", (req, res) => {
     institution_name: institutionName,
     status: 'active',
     account_type: 'checking',
-    last_four: Math.floor(1000 + Math.random() * 9000).toString()
+    last_four: Math.floor(1000 + Math.random() * 9000).toString(),
+    account_holder_name: accountHolderName
   };
 
   // 1. Save linked account
@@ -751,6 +762,15 @@ app.post("/api/plaid/link", (req, res) => {
   }
   
   db.linkedAccounts[userId].push(linkedAccount);
+
+  // Update the user profile name based on the first/primary linked account's holder name
+  const userAccounts = db.linkedAccounts[userId] || [];
+  if (userAccounts.length > 0) {
+    const primaryAccount = userAccounts.find(acc => acc.account_holder_name);
+    if (primaryAccount && db.users[userId]) {
+      db.users[userId].name = primaryAccount.account_holder_name;
+    }
+  }
 
   // 2. Ingest transactions for account
   const newTxs = generateMockTransactions(institutionName).map((tx) => ({
@@ -768,7 +788,7 @@ app.post("/api/plaid/link", (req, res) => {
   db.alerts = mergeNewAlerts(db.alerts, alerts);
 
   saveDb(db);
-  res.json({ success: true, linkedAccount, subscriptionsCount: subscriptions.length });
+  res.json({ success: true, linkedAccount, subscriptionsCount: subscriptions.length, user: db.users[userId] });
 });
 
 // Real Plaid endpoints
@@ -826,6 +846,31 @@ app.post("/api/plaid/exchange-public-token", async (req, res) => {
     });
     const plaidAccount = accountsResponse.data.accounts[0]; // grab first account
     
+    // 2b. Fetch account holder name using Plaid's Identity product
+    let accountHolderName = "Avinash"; // Default sandbox fallback
+    try {
+      console.log("Fetching Plaid Identity details...");
+      const identityResponse = await client.identityGet({
+        access_token: accessToken,
+      });
+      const accounts = identityResponse.data.accounts || [];
+      for (const account of accounts) {
+        if (account.owners && account.owners.length > 0) {
+          const owner = account.owners[0];
+          if (owner.names && owner.names.length > 0) {
+            accountHolderName = owner.names[0];
+            if (accountHolderName) {
+              break;
+            }
+          }
+        }
+      }
+    } catch (identityErr: any) {
+      console.warn("Could not fetch Plaid Identity product data, using sandbox/default fallback:", identityErr?.response?.data || identityErr.message);
+      // Fallback name for Sandbox environments if identity product is not enabled/configured
+      accountHolderName = "Avinash";
+    }
+
     const accountId = `acc-plaid-${plaidAccount?.account_id || Date.now()}`;
     const linkedAccount = {
       id: accountId,
@@ -834,7 +879,8 @@ app.post("/api/plaid/exchange-public-token", async (req, res) => {
       institution_name: institutionName || 'Plaid Connected Bank',
       status: 'active',
       account_type: plaidAccount?.subtype || plaidAccount?.type || 'checking',
-      last_four: plaidAccount?.mask || '0000'
+      last_four: plaidAccount?.mask || '0000',
+      account_holder_name: accountHolderName
     };
 
     const db = loadDb();
@@ -846,6 +892,15 @@ app.post("/api/plaid/exchange-public-token", async (req, res) => {
     // Remove existing if matching ID to prevent duplicate
     db.linkedAccounts[userId] = db.linkedAccounts[userId].filter((acc) => acc.id !== accountId);
     db.linkedAccounts[userId].push(linkedAccount);
+
+    // Update the user profile name based on the first/primary linked account's holder name
+    const userAccounts = db.linkedAccounts[userId] || [];
+    if (userAccounts.length > 0) {
+      const primaryAccount = userAccounts.find(acc => acc.account_holder_name);
+      if (primaryAccount && db.users[userId]) {
+        db.users[userId].name = primaryAccount.account_holder_name;
+      }
+    }
 
     // 4. Fetch transactions from Plaid (up to 6 months)
     const endDate = new Date().toISOString().split('T')[0];
