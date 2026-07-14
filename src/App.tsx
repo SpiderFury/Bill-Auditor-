@@ -49,6 +49,30 @@ export default function App() {
   const [authLoading, setAuthLoading] = useState(false);
   const [disconnectingId, setDisconnectingId] = useState<string | null>(null);
   const [showLogin, setShowLogin] = useState(false);
+  const [showDebug, setShowDebug] = useState<boolean>(() => {
+    if (typeof window !== 'undefined') {
+      const params = new URLSearchParams(window.location.search);
+      return params.get('debug') === 'true' || 
+             params.get('sandbox') === 'true' || 
+             params.get('admin') === 'true' || 
+             localStorage.getItem('debug_mode') === 'true';
+    }
+    return false;
+  });
+
+  // Sync debug mode from URL parameters
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('debug') === 'true' || params.get('sandbox') === 'true' || params.get('admin') === 'true') {
+        localStorage.setItem('debug_mode', 'true');
+        setShowDebug(true);
+      } else if (params.get('debug') === 'false' || params.get('sandbox') === 'false' || params.get('admin') === 'false') {
+        localStorage.removeItem('debug_mode');
+        setShowDebug(false);
+      }
+    }
+  }, []);
 
   // Fetch initial profile and assets
   useEffect(() => {
@@ -447,12 +471,14 @@ export default function App() {
             }}
           />
 
-          <ManualTransactionAdder 
-            userId={user!.id}
-            onTransactionAdded={async () => {
-              await refreshData(user!.id);
-            }}
-          />
+          {showDebug && (
+            <ManualTransactionAdder 
+              userId={user!.id}
+              onTransactionAdded={async () => {
+                await refreshData(user!.id);
+              }}
+            />
+          )}
         </div>
       )}
     </div>
@@ -699,12 +725,14 @@ export default function App() {
                             }}
                           />
 
-                          <ManualTransactionAdder 
-                            userId={user.id}
-                            onTransactionAdded={async () => {
-                              await refreshData(user.id);
-                            }}
-                          />
+                          {showDebug && (
+                            <ManualTransactionAdder 
+                              userId={user.id}
+                              onTransactionAdded={async () => {
+                                await refreshData(user.id);
+                              }}
+                            />
+                          )}
                         </motion.div>
                       )}
                     </AnimatePresence>
