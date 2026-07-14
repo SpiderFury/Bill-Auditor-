@@ -923,7 +923,31 @@ app.post("/api/plaid/disconnect", (req, res) => {
   
   // Re-detect
   const { subscriptions } = detectAndMergeSubscriptions(userId, db);
-  db.subscriptions[userId] = subscriptions;
+  
+  // Preserve manually added custom subscriptions (with is_custom: true)
+  const manualSubs = (db.subscriptions[userId] || []).filter((sub) => sub.is_custom);
+  
+  // Combine detected subscriptions and manual ones
+  const combined = [...subscriptions];
+  manualSubs.forEach((mSub) => {
+    if (!combined.some((c) => c.id === mSub.id || c.merchant_normalized === mSub.merchant_normalized)) {
+      combined.push(mSub);
+    }
+  });
+
+  db.subscriptions[userId] = combined;
+
+  // Filter out any alerts that belong to this user and refer to subscriptions that no longer exist
+  const remainingSubIds = new Set(combined.map((sub) => sub.id));
+  if (db.alerts) {
+    db.alerts = db.alerts.filter((alert) => {
+      if (alert.user_id !== userId) return true;
+      if (alert.meta && alert.meta.subscription_id) {
+        return remainingSubIds.has(alert.meta.subscription_id);
+      }
+      return true;
+    });
+  }
   
   saveDb(db);
   res.json({ success: true });

@@ -573,9 +573,33 @@ async function handleClientSideFallback(urlStr: string, init?: RequestInit): Pro
     }
 
     const { subscriptions } = detectAndMergeSubscriptions(userId);
+    
+    // Preserve manually added custom subscriptions (with is_custom: true)
     const subsStore = getStorageItem<Record<string, any[]>>("subscriptions", {});
-    subsStore[userId] = subscriptions;
+    const manualSubs = (subsStore[userId] || []).filter((sub) => sub.is_custom);
+    
+    // Combine detected subscriptions and manual ones
+    const combined = [...subscriptions];
+    manualSubs.forEach((mSub) => {
+      if (!combined.some((c) => c.id === mSub.id || c.merchant_normalized === mSub.merchant_normalized)) {
+        combined.push(mSub);
+      }
+    });
+
+    subsStore[userId] = combined;
     setStorageItem("subscriptions", subsStore);
+
+    // Filter out any alerts that belong to this user and refer to subscriptions that no longer exist
+    const remainingSubIds = new Set(combined.map((sub) => sub.id));
+    const alertsStore = getStorageItem<any[]>("alerts", []);
+    const filteredAlerts = alertsStore.filter((alert) => {
+      if (alert.user_id !== userId) return true;
+      if (alert.meta && alert.meta.subscription_id) {
+        return remainingSubIds.has(alert.meta.subscription_id);
+      }
+      return true;
+    });
+    setStorageItem("alerts", filteredAlerts);
 
     data = { success: true };
   } 
