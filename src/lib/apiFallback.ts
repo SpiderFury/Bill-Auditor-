@@ -762,25 +762,29 @@ Sincerely,
 
 const originalFetch = window.fetch;
 
-window.fetch = async function (input: RequestInfo | URL, init?: RequestInit): Promise<Response> {
-  const url = typeof input === 'string' ? input : (input instanceof URL ? input.toString() : input.url);
-  
-  if (url.startsWith('/api/')) {
-    try {
-      const response = await originalFetch(input, init);
-      const contentType = response.headers.get('content-type') || '';
-      
-      // If we got a 404 HTML fallback page or bad gateway / error status from hosting, trigger fallback
-      if (contentType.includes('text/html') || response.status >= 400) {
+try {
+  window.fetch = async function (input: RequestInfo | URL, init?: RequestInit): Promise<Response> {
+    const url = typeof input === 'string' ? input : (input instanceof URL ? input.toString() : input.url);
+    
+    if (url.startsWith('/api/')) {
+      try {
+        const response = await originalFetch(input, init);
+        const contentType = response.headers.get('content-type') || '';
+        
+        // If we got a 404 HTML fallback page or bad gateway / error status from hosting, trigger fallback
+        if (contentType.includes('text/html') || response.status >= 400) {
+          return await handleClientSideFallback(url, init);
+        }
+        
+        return response;
+      } catch (err) {
+        console.warn("Express backend server offline or unreachable. Triggering offline localStorage simulation engine:", err);
         return await handleClientSideFallback(url, init);
       }
-      
-      return response;
-    } catch (err) {
-      console.warn("Express backend server offline or unreachable. Triggering offline localStorage simulation engine:", err);
-      return await handleClientSideFallback(url, init);
     }
-  }
-  
-  return originalFetch(input, init);
-};
+    
+    return originalFetch(input, init);
+  };
+} catch (e) {
+  console.warn("Failed to monkey-patch window.fetch. This is expected in sandboxed preview iframes. The live Express server will handle requests directly instead.", e);
+}
