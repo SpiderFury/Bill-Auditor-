@@ -48,11 +48,20 @@ export default function App() {
   useEffect(() => {
     async function initApp() {
       try {
-        const profileRes = await fetch('/api/auth/current');
+        const savedUserId = localStorage.getItem("bill_auditor_userId");
+        const url = savedUserId 
+          ? `/api/auth/current?userId=${encodeURIComponent(savedUserId)}` 
+          : '/api/auth/current';
+        
+        const profileRes = await fetch(url, {
+          headers: savedUserId ? { 'x-user-id': savedUserId } : {}
+        });
         const profileData = await profileRes.json();
         if (profileData.user) {
           setUser(profileData.user);
           await refreshData(profileData.user.id);
+        } else {
+          localStorage.removeItem("bill_auditor_userId");
         }
       } catch (err) {
         console.error("Initialization failed:", err);
@@ -107,6 +116,7 @@ export default function App() {
       });
       const data = await res.json();
       if (data.success) {
+        localStorage.setItem("bill_auditor_userId", data.user.id);
         setUser(data.user);
         await refreshData(data.user.id);
       }
@@ -225,7 +235,13 @@ export default function App() {
   };
 
   // Simulate logout
-  const handleLogout = () => {
+  const handleLogout = async () => {
+    localStorage.removeItem("bill_auditor_userId");
+    try {
+      await fetch('/api/auth/logout', { method: 'POST' });
+    } catch (err) {
+      console.error("Failed to call backend logout:", err);
+    }
     setUser(null);
     setAccounts([]);
     setSubscriptions([]);

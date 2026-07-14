@@ -436,10 +436,17 @@ async function handleClientSideFallback(urlStr: string, init?: RequestInit): Pro
   let data: any = {};
 
   if (path === "/api/auth/current") {
-    const users = getStorageItem<Record<string, any>>("users", initialUsers);
-    // Grab first user as fallback or return null
-    const user = Object.values(users)[0] || null;
-    data = { user };
+    const userIdHeader = init?.headers ? (init.headers as any)['x-user-id'] : null;
+    const userIdQuery = url.searchParams.get("userId");
+    const userId = userIdQuery || userIdHeader || null;
+    
+    if (userId) {
+      const users = getStorageItem<Record<string, any>>("users", initialUsers);
+      const user = users[userId] || null;
+      data = { user };
+    } else {
+      data = { user: null };
+    }
   } 
   
   else if (path === "/api/auth/login" && method === "POST") {
@@ -461,6 +468,10 @@ async function handleClientSideFallback(urlStr: string, init?: RequestInit): Pro
       setStorageItem("users", users);
     }
     data = { success: true, user };
+  } 
+
+  else if (path === "/api/auth/logout" && method === "POST") {
+    data = { success: true };
   } 
   
   else if (path === "/api/auth/update-tier" && method === "POST") {

@@ -648,14 +648,39 @@ app.post("/api/auth/login", (req, res) => {
     saveDb(db);
   }
   
+  // Set session cookie
+  res.setHeader("Set-Cookie", `session_userId=${user.id}; Path=/; HttpOnly; SameSite=Lax; Max-Age=31536000`);
   res.json({ success: true, user });
+});
+
+app.post("/api/auth/logout", (req, res) => {
+  res.setHeader("Set-Cookie", "session_userId=; Path=/; HttpOnly; SameSite=Lax; Expires=Thu, 01 Jan 1970 00:00:00 GMT");
+  res.json({ success: true });
 });
 
 app.get("/api/auth/current", (req, res) => {
   const db = loadDb();
-  // Return first user or create demo
-  const user = Object.values(db.users)[0] || initialDb.users["demo-user"];
-  res.json({ user });
+  
+  const userIdHeader = req.headers["x-user-id"] as string;
+  const userIdQuery = req.query.userId as string;
+  
+  // Parse manual cookie
+  let userIdCookie = "";
+  const cookieHeader = req.headers.cookie || "";
+  cookieHeader.split(";").forEach((cookie) => {
+    const parts = cookie.split("=");
+    if (parts.length === 2 && parts[0].trim() === "session_userId") {
+      userIdCookie = parts[1].trim();
+    }
+  });
+
+  const userId = userIdQuery || userIdHeader || userIdCookie;
+
+  if (userId && db.users[userId]) {
+    res.json({ user: db.users[userId] });
+  } else {
+    res.json({ user: null });
+  }
 });
 
 app.post("/api/auth/update-tier", (req, res) => {
