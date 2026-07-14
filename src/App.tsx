@@ -455,7 +455,7 @@ export default function App() {
                 <input
                   type="email"
                   required
-                  placeholder="whitegamer5636@gmail.com"
+                  placeholder="example@gmail.com"
                   value={emailInput}
                   onChange={(e) => setEmailInput(e.target.value)}
                   className="w-full px-3 py-2 bg-[#161619] border border-zinc-800 rounded-sm text-xs font-mono text-zinc-200 focus:outline-none focus:border-zinc-650"
