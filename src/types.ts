@@ -74,3 +74,12 @@ export interface AlertNotification {
     new_amount?: number;
   };
 }
+
+export interface Feedback {
+  id: string;
+  confusing: string;
+  like: string;
+  timestamp: string;
+  userEmail?: string;
+}
+

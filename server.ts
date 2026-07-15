@@ -71,6 +71,7 @@ interface DbSchema {
   transactions: Record<string, any[]>;
   subscriptions: Record<string, any[]>;
   alerts: any[];
+  feedback?: any[];
 }
 
 const initialDb: DbSchema = {
@@ -86,7 +87,8 @@ const initialDb: DbSchema = {
   linkedAccounts: {},
   transactions: {},
   subscriptions: {},
-  alerts: []
+  alerts: [],
+  feedback: []
 };
 
 // Database utility functions
@@ -94,7 +96,11 @@ function loadDb(): DbSchema {
   try {
     if (fs.existsSync(DB_FILE)) {
       const raw = fs.readFileSync(DB_FILE, "utf-8");
-      return JSON.parse(raw);
+      const parsed = JSON.parse(raw);
+      if (!parsed.feedback) {
+        parsed.feedback = [];
+      }
+      return parsed;
     }
   } catch (err) {
     console.error("Error loading database, resetting to initial state:", err);
@@ -1398,6 +1404,47 @@ Format the output as a JSON object with keys "script" (string with email content
     console.error("Gemini script generation error:", err);
     res.status(500).json({ error: "Failed to generate cancellation script" });
   }
+});
+
+// 6. Feedback API
+app.post("/api/feedback", (req, res) => {
+  const { confusing, like, userEmail } = req.body;
+  if (!confusing && !like) {
+    return res.status(400).json({ error: "At least one feedback field is required." });
+  }
+
+  const db = loadDb();
+  if (!db.feedback) {
+    db.feedback = [];
+  }
+
+  const newFeedback = {
+    id: `fb-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+    confusing: confusing || "",
+    like: like || "",
+    userEmail: userEmail || "Anonymous",
+    timestamp: new Date().toISOString()
+  };
+
+  db.feedback.push(newFeedback);
+  saveDb(db);
+
+  res.json({ success: true, feedback: newFeedback });
+});
+
+app.get("/api/feedback", (req, res) => {
+  const db = loadDb();
+  res.json({ success: true, feedback: db.feedback || [] });
+});
+
+app.delete("/api/feedback/:id", (req, res) => {
+  const { id } = req.params;
+  const db = loadDb();
+  if (db.feedback) {
+    db.feedback = db.feedback.filter((fb) => fb.id !== id);
+    saveDb(db);
+  }
+  res.json({ success: true });
 });
 
 

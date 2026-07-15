@@ -30,6 +30,8 @@ import ManualTransactionAdder from './components/ManualTransactionAdder';
 import UpgradePaywall from './components/UpgradePaywall';
 import LandingPage from './components/LandingPage';
 import ProfileModal from './components/ProfileModal';
+import FeedbackButton from './components/FeedbackButton';
+import FeedbackLog from './components/FeedbackLog';
 
 export default function App() {
   const { showAlert } = useCustomAlert();
@@ -49,6 +51,13 @@ export default function App() {
   const [authLoading, setAuthLoading] = useState(false);
   const [disconnectingId, setDisconnectingId] = useState<string | null>(null);
   const [showLogin, setShowLogin] = useState(false);
+  const [viewFeedbackLog, setViewFeedbackLog] = useState(() => {
+    if (typeof window !== 'undefined') {
+      const params = new URLSearchParams(window.location.search);
+      return window.location.pathname === '/feedback-log' || params.get('view') === 'feedback' || params.get('admin') === 'feedback';
+    }
+    return false;
+  });
   const [showDebug, setShowDebug] = useState<boolean>(() => {
     if (typeof window !== 'undefined') {
       const params = new URLSearchParams(window.location.search);
@@ -115,6 +124,17 @@ export default function App() {
       return;
     }
 
+    if (viewFeedbackLog) {
+      if (window.location.pathname !== '/feedback-log') {
+        window.history.pushState({ view: 'feedback-log' }, '', '/feedback-log');
+      }
+      return;
+    } else {
+      if (window.location.pathname === '/feedback-log') {
+        window.history.pushState({ view: user ? 'dashboard' : 'landing' }, '', '/');
+      }
+    }
+
     let view = 'landing';
     let subId = undefined;
     if (user) {
@@ -139,7 +159,7 @@ export default function App() {
         window.history.pushState({ view, subId }, '');
       }
     }
-  }, [user, showLogin, selectedSub, loading]);
+  }, [user, showLogin, selectedSub, loading, viewFeedbackLog]);
 
   // Listen for browser Back/Forward events (popstate)
   useEffect(() => {
@@ -149,25 +169,30 @@ export default function App() {
 
       isPopStateChange.current = true;
 
-      if (state.view === 'landing') {
-        setUser(null);
-        setShowLogin(false);
-        setSelectedSub(null);
-      } else if (state.view === 'login') {
-        setUser(null);
-        setShowLogin(true);
-        setSelectedSub(null);
-      } else if (state.view === 'dashboard') {
-        setShowLogin(false);
-        setSelectedSub(null);
-      } else if (state.view === 'detail') {
-        setShowLogin(false);
-        if (state.subId) {
-          const found = subscriptions.find(s => s.id === state.subId);
-          if (found) {
-            setSelectedSub(found);
-          } else {
-            setSelectedSub(prev => (prev && prev.id === state.subId ? prev : null));
+      if (state.view === 'feedback-log') {
+        setViewFeedbackLog(true);
+      } else {
+        setViewFeedbackLog(false);
+        if (state.view === 'landing') {
+          setUser(null);
+          setShowLogin(false);
+          setSelectedSub(null);
+        } else if (state.view === 'login') {
+          setUser(null);
+          setShowLogin(true);
+          setSelectedSub(null);
+        } else if (state.view === 'dashboard') {
+          setShowLogin(false);
+          setSelectedSub(null);
+        } else if (state.view === 'detail') {
+          setShowLogin(false);
+          if (state.subId) {
+            const found = subscriptions.find(s => s.id === state.subId);
+            if (found) {
+              setSelectedSub(found);
+            } else {
+              setSelectedSub(prev => (prev && prev.id === state.subId ? prev : null));
+            }
           }
         }
       }
@@ -486,6 +511,19 @@ export default function App() {
     </div>
   );
 
+  if (viewFeedbackLog) {
+    return (
+      <div className="min-h-screen bg-slate-50 text-slate-800 font-sans pb-16 flex flex-col justify-between">
+        <FeedbackLog 
+          onGoBack={() => {
+            setViewFeedbackLog(false);
+          }} 
+        />
+        <FeedbackButton userEmail={user?.email} />
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen bg-slate-50 text-slate-800 font-sans pb-16">
       
@@ -797,6 +835,9 @@ export default function App() {
           />
         )}
       </AnimatePresence>
+
+      {/* Floating Feedback Button */}
+      <FeedbackButton userEmail={user?.email} />
     </div>
   );
 }
