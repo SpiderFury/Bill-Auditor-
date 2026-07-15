@@ -51,18 +51,18 @@ export default function ManualTransactionAdder({ userId, onTransactionAdded }: M
   };
 
   return (
-    <div className="bg-[#121214] border border-zinc-800 p-5 rounded-sm font-sans space-y-3">
+    <div className="bg-white border border-slate-200 p-5 rounded-2xl font-sans space-y-3 shadow-sm">
       <div className="flex items-center gap-1.5">
-        <span className="text-xs font-bold uppercase tracking-widest text-zinc-300 font-mono">Subscriptions Sandbox Console</span>
+        <span className="text-xs font-bold uppercase tracking-wide text-slate-800 font-sans">Subscriptions Sandbox Console</span>
       </div>
-      <p className="text-[10px] text-zinc-500 font-mono leading-relaxed">
+      <p className="text-[10px] text-slate-400 font-sans leading-relaxed">
         Test our rules-based clustering engine. Input raw descriptions with chronological intervals to see how they normalization-resolve.
       </p>
 
       <form onSubmit={handleSubmit} className="space-y-3.5 pt-1">
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <label className="block text-[9px] font-bold text-zinc-500 uppercase tracking-wider mb-1 font-mono">
+            <label className="block text-[9px] font-bold text-slate-400 uppercase tracking-wider mb-1 font-sans">
               Raw Merchant Name
             </label>
             <input
@@ -71,18 +71,18 @@ export default function ManualTransactionAdder({ userId, onTransactionAdded }: M
               value={merchant}
               onChange={(e) => setMerchant(e.target.value)}
               placeholder="e.g. NETFLIX.COM"
-              className="w-full px-3 py-1.5 bg-[#161619] border border-zinc-800 rounded-sm text-xs font-mono text-zinc-200 focus:outline-none focus:border-zinc-650"
+              className="w-full px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-sans text-slate-700 focus:outline-none focus:border-blue-400 shadow-inner"
             />
           </div>
 
           <div>
-            <label className="block text-[9px] font-bold text-zinc-500 uppercase tracking-wider mb-1 font-mono">
+            <label className="block text-[9px] font-bold text-slate-400 uppercase tracking-wider mb-1 font-sans">
               Category
             </label>
             <select
               value={category}
               onChange={(e) => setCategory(e.target.value)}
-              className="w-full px-3 py-1.5 bg-[#161619] border border-zinc-800 rounded-sm text-xs font-mono text-zinc-300 focus:outline-none focus:border-zinc-650 cursor-pointer"
+              className="w-full px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-sans text-slate-700 focus:outline-none focus:border-blue-400 cursor-pointer shadow-inner"
             >
               <option value="ai_tools">AI Tools</option>
               <option value="streaming">Streaming Media</option>
@@ -95,7 +95,7 @@ export default function ManualTransactionAdder({ userId, onTransactionAdded }: M
 
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <label className="block text-[9px] font-bold text-zinc-500 uppercase tracking-wider mb-1 font-mono">
+            <label className="block text-[9px] font-bold text-slate-400 uppercase tracking-wider mb-1 font-sans">
               Transaction Date
             </label>
             <div className="relative">
@@ -104,13 +104,13 @@ export default function ManualTransactionAdder({ userId, onTransactionAdded }: M
                 required
                 value={date}
                 onChange={(e) => setDate(e.target.value)}
-                className="w-full px-3 py-1.5 bg-[#161619] border border-zinc-800 rounded-sm text-xs font-mono text-zinc-200 focus:outline-none focus:border-zinc-650"
+                className="w-full px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-sans text-slate-700 focus:outline-none focus:border-blue-400 shadow-inner"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-[9px] font-bold text-zinc-500 uppercase tracking-wider mb-1 font-mono">
+            <label className="block text-[9px] font-bold text-slate-400 uppercase tracking-wider mb-1 font-sans">
               Amount ($)
             </label>
             <div className="relative">
@@ -121,7 +121,7 @@ export default function ManualTransactionAdder({ userId, onTransactionAdded }: M
                 value={amount}
                 onChange={(e) => setAmount(e.target.value)}
                 placeholder="20.00"
-                className="w-full px-3 py-1.5 bg-[#161619] border border-zinc-800 rounded-sm text-xs font-mono text-zinc-200 focus:outline-none focus:border-zinc-650 font-mono"
+                className="w-full px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-sans text-slate-700 focus:outline-none focus:border-blue-400 font-sans shadow-inner"
               />
             </div>
           </div>
@@ -130,7 +130,7 @@ export default function ManualTransactionAdder({ userId, onTransactionAdded }: M
         <button
           type="submit"
           disabled={loading}
-          className="w-full py-2 bg-[#d97706] hover:bg-amber-600 disabled:bg-zinc-800 text-black rounded-sm text-xs font-bold font-mono uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+          className="w-full py-2.5 bg-blue-600 hover:bg-blue-700 disabled:bg-slate-200 text-white rounded-xl text-xs font-bold font-sans uppercase tracking-wide transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-sm shadow-blue-600/10"
         >
           {loading ? (
             <>
@@ -139,7 +139,7 @@ export default function ManualTransactionAdder({ userId, onTransactionAdded }: M
             </>
           ) : success ? (
             <>
-              <CheckCircle className="w-3.5 h-3.5 text-black" />
+              <CheckCircle className="w-3.5 h-3.5 text-white" />
               <span>TRANSACTION COMMITTED</span>
             </>
           ) : (
@@ -150,8 +150,8 @@ export default function ManualTransactionAdder({ userId, onTransactionAdded }: M
           )}
         </button>
 
-        <div className="bg-[#161619] p-3 rounded-sm text-[9px] text-zinc-500 leading-normal flex items-start gap-1.5 border border-zinc-850 font-mono">
-          <HelpCircle className="w-3.5 h-3.5 text-zinc-600 shrink-0 mt-0.5" />
+        <div className="bg-slate-50 p-3 rounded-xl text-[9px] text-slate-400 leading-normal flex items-start gap-1.5 border border-slate-200 font-sans shadow-inner">
+          <HelpCircle className="w-3.5 h-3.5 text-slate-400 shrink-0 mt-0.5" />
           <span>Simulation Tip: To trigger a recurring subscription normalize, enter at least 2 charges with identical names spaced ~30 days apart. Make the second charge higher to simulate an active price-hike event!</span>
         </div>
       </form>

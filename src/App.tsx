@@ -364,9 +364,9 @@ export default function App() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#0e0e10] flex flex-col items-center justify-center font-sans">
-        <Loader2 className="w-8 h-8 text-[#d97706] animate-spin" />
-        <span className="text-xs font-mono text-zinc-400 mt-4 tracking-wider uppercase">AUDITING WORKSPACE ENVIRONMENT...</span>
+      <div className="min-h-screen bg-slate-50 flex flex-col items-center justify-center font-sans">
+        <Loader2 className="w-8 h-8 text-blue-600 animate-spin" />
+        <span className="text-xs font-sans text-slate-500 mt-4 tracking-wider uppercase font-semibold">Auditing subscriptions environment...</span>
       </div>
     );
   }
@@ -382,16 +382,16 @@ export default function App() {
       />
 
       {/* 2. Plaid Linked Bank Sources */}
-      <div className="bg-[#121214] rounded-sm border border-zinc-800 p-5 space-y-4">
+      <div className="bg-white rounded-2xl border border-slate-200 p-5 space-y-4 shadow-sm">
         <div className="flex justify-between items-center">
           <div>
-            <h4 className="text-xs font-bold uppercase tracking-wider text-[#f4f4f6]">Linked Bank Sources</h4>
-            <p className="text-[10px] text-zinc-500 font-mono mt-0.5">Read-only transaction endpoints</p>
+            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-800 font-sans">Linked Bank Sources</h4>
+            <p className="text-[10px] text-slate-400 font-sans mt-0.5">Read-only transaction feeds</p>
           </div>
           
           <button
             onClick={() => setShowPlaid(true)}
-            className="px-3 py-1.5 bg-[#d97706] hover:bg-amber-600 text-black text-xs font-mono font-bold rounded-sm flex items-center gap-1 cursor-pointer transition-colors"
+            className="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-sans font-bold rounded-lg flex items-center gap-1 cursor-pointer transition-colors shadow-sm"
           >
             <Plus className="w-3 h-3" />
             LINK SOURCE
@@ -399,10 +399,10 @@ export default function App() {
         </div>
 
         {accounts.length === 0 ? (
-          <div className="text-center py-8 border border-dashed border-zinc-800 rounded-sm bg-[#161619] p-4">
+          <div className="text-center py-8 border border-dashed border-slate-200 rounded-xl bg-slate-50/50 p-4">
             <span className="text-xl">💳</span>
-            <h5 className="text-xs font-bold text-zinc-300 mt-2 font-mono uppercase tracking-wider">No Bank Sources Linked</h5>
-            <p className="text-[10px] text-zinc-500 mt-1 max-w-[240px] mx-auto leading-relaxed">
+            <h5 className="text-xs font-bold text-slate-700 mt-2 font-sans uppercase tracking-wider">No Bank Sources Linked</h5>
+            <p className="text-[10px] text-slate-400 mt-1 max-w-[240px] mx-auto leading-relaxed">
               Link simulated accounts to ingest checking records and run the subscription detection audit.
             </p>
           </div>
@@ -413,13 +413,13 @@ export default function App() {
               return (
                 <div 
                   key={acc.id}
-                  className="flex justify-between items-center p-3 bg-[#161619] border border-zinc-800 rounded-sm"
+                  className="flex justify-between items-center p-3 bg-slate-50/50 border border-slate-200 rounded-xl"
                 >
                   <div className="flex items-center gap-2.5">
-                    <span className="text-xs font-mono text-zinc-400">🏦</span>
+                    <span className="text-xs font-sans text-slate-500">🏦</span>
                     <div>
-                      <h5 className="text-xs font-bold text-zinc-300 font-mono uppercase">{acc.institution_name}</h5>
-                      <span className="text-[9px] text-zinc-500 font-mono capitalize">{acc.account_type} ••••{acc.last_four}</span>
+                      <h5 className="text-xs font-bold text-slate-700 font-sans uppercase">{acc.institution_name}</h5>
+                      <span className="text-[9px] text-slate-400 font-sans capitalize">{acc.account_type} ••••{acc.last_four}</span>
                     </div>
                   </div>
 
@@ -431,13 +431,13 @@ export default function App() {
                             handleDisconnectAccount(acc.id);
                             setDisconnectingId(null);
                           }}
-                          className="px-2 py-1 bg-red-950/40 border border-red-900/60 hover:bg-red-900/60 hover:border-red-500 text-red-400 text-[10px] font-mono font-bold rounded-sm cursor-pointer transition-all uppercase"
+                          className="px-2.5 py-1.5 bg-rose-50 border border-rose-200 hover:bg-rose-100 text-rose-600 text-[10px] font-sans font-bold rounded-lg cursor-pointer transition-all uppercase shadow-sm"
                         >
                           Confirm
                         </button>
                         <button
                           onClick={() => setDisconnectingId(null)}
-                          className="px-2 py-1 border border-zinc-800 hover:bg-zinc-800 text-zinc-400 hover:text-zinc-200 text-[10px] font-mono font-bold rounded-sm cursor-pointer transition-all uppercase"
+                          className="px-2.5 py-1.5 border border-slate-200 hover:bg-slate-100 text-slate-500 hover:text-slate-700 text-[10px] font-sans font-bold rounded-lg cursor-pointer transition-all uppercase"
                         >
                           Cancel
                         </button>
@@ -445,7 +445,7 @@ export default function App() {
                     ) : (
                       <button
                         onClick={() => setDisconnectingId(acc.id)}
-                        className="px-2 py-1 border border-zinc-800 hover:border-[#d97706] hover:bg-zinc-800 text-zinc-400 hover:text-[#d97706] text-[10px] font-mono font-bold rounded-sm cursor-pointer transition-all"
+                        className="px-2.5 py-1.5 border border-slate-200 hover:border-blue-300 hover:bg-slate-100 text-slate-500 hover:text-blue-600 text-[10px] font-sans font-bold rounded-lg cursor-pointer transition-all"
                       >
                         DISCONNECT
                       </button>
@@ -485,36 +485,36 @@ export default function App() {
   );
 
   return (
-    <div className="min-h-screen bg-[#0e0e10] text-[#f4f4f6] font-sans pb-16">
+    <div className="min-h-screen bg-slate-50 text-slate-800 font-sans pb-16">
       
       {/* Main Header / Top Controls */}
-      <header className="bg-[#121214] border-b border-zinc-800/80 px-6 py-4 sticky top-0 z-40 backdrop-blur-md bg-opacity-95">
+      <header className="bg-white border-b border-slate-200 px-6 py-4 sticky top-0 z-40 backdrop-blur-md bg-opacity-95 shadow-sm">
         <div className="max-w-6xl mx-auto flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-sm bg-[#d97706] flex items-center justify-center text-black font-mono font-bold text-xs">
+            <div className="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center text-white font-sans font-extrabold text-xs shadow-sm">
               AUD
             </div>
             <div>
-              <h1 className="text-xs font-bold text-zinc-100 uppercase tracking-widest font-mono flex items-center gap-1.5">
+              <h1 className="text-xs font-bold text-slate-800 uppercase tracking-widest font-sans flex items-center gap-1.5">
                 BILL AUDITOR
-                <span className="text-[9px] bg-zinc-800 border border-zinc-700 text-zinc-400 px-1.5 py-0.5 rounded-sm font-mono font-bold uppercase tracking-wider">
+                <span className="text-[9px] bg-blue-50 border border-blue-200 text-blue-600 px-1.5 py-0.5 rounded-md font-sans font-bold uppercase tracking-wider">
                   SUBSCRIPTIONS V1
                 </span>
               </h1>
-              <p className="text-[10px] text-zinc-500 font-mono">Precision Subscription Detection & Audit Copilot</p>
+              <p className="text-[10px] text-slate-400 font-sans">Precision Subscription Detection & Audit Copilot</p>
             </div>
           </div>
 
           {/* Device Simulator and Account Control Bar */}
           <div className="flex items-center gap-3">
             {/* Simulation mode switcher */}
-            <div className="hidden sm:flex items-center bg-[#161619] p-0.5 rounded-sm border border-zinc-800">
+            <div className="hidden sm:flex items-center bg-slate-100 p-0.5 rounded-lg border border-slate-200">
               <button
                 onClick={() => setMobileSim(false)}
-                className={`px-2.5 py-1 rounded-sm text-[10px] font-mono font-bold flex items-center gap-1 transition-all cursor-pointer ${
+                className={`px-2.5 py-1 rounded-md text-[10px] font-sans font-bold flex items-center gap-1 transition-all cursor-pointer ${
                   !mobileSim 
-                    ? 'bg-zinc-800 text-[#f4f4f6]' 
-                    : 'text-zinc-500 hover:text-zinc-300'
+                    ? 'bg-white text-slate-800 shadow-sm' 
+                    : 'text-slate-500 hover:text-slate-700'
                 }`}
                 title="Spacious Desktop Bento Layout"
               >
@@ -523,10 +523,10 @@ export default function App() {
               </button>
               <button
                 onClick={() => setMobileSim(true)}
-                className={`px-2.5 py-1 rounded-sm text-[10px] font-mono font-bold flex items-center gap-1 transition-all cursor-pointer ${
+                className={`px-2.5 py-1 rounded-md text-[10px] font-sans font-bold flex items-center gap-1 transition-all cursor-pointer ${
                   mobileSim 
-                    ? 'bg-zinc-800 text-[#f4f4f6]' 
-                    : 'text-zinc-500 hover:text-zinc-300'
+                    ? 'bg-white text-slate-800 shadow-sm' 
+                    : 'text-slate-500 hover:text-slate-700'
                 }`}
                 title="Mobile Simulator Phone Frame"
               >
@@ -536,23 +536,23 @@ export default function App() {
             </div>
 
             {user && (
-              <div className="flex items-center gap-2 bg-[#121214] border border-zinc-800 p-1.5 pl-3 rounded-sm">
+              <div className="flex items-center gap-2 bg-slate-100 border border-slate-200 p-1.5 pl-3 rounded-lg shadow-inner">
                 {/* Profile/Account Icon Button */}
                 <button
                   onClick={() => setShowProfile(true)}
-                  className="p-1.5 bg-[#161619] hover:bg-zinc-800 border border-zinc-800 hover:border-zinc-700 text-[#d97706] hover:text-amber-500 rounded-sm transition-colors cursor-pointer"
+                  className="p-1.5 bg-white hover:bg-slate-50 border border-slate-200 hover:border-slate-300 text-blue-600 hover:text-blue-700 rounded-lg transition-colors cursor-pointer shadow-sm"
                   title="View Profile / Account Details"
                 >
                   <UserIcon className="w-3.5 h-3.5" />
                 </button>
 
                 <div className="text-right">
-                  <div className="text-[10px] font-bold text-zinc-300 font-mono truncate max-w-[120px]" title={user.name ? `${user.name} (${user.email})` : user.email}>
+                  <div className="text-[10px] font-bold text-slate-700 font-sans truncate max-w-[120px]" title={user.name ? `${user.name} (${user.email})` : user.email}>
                     {user.name || user.email}
                   </div>
                   <button
                     onClick={() => setShowProfile(true)}
-                    className="text-[9px] font-bold uppercase text-[#d97706] tracking-wider hover:underline block cursor-pointer font-mono"
+                    className="text-[9px] font-bold uppercase text-blue-600 tracking-wider hover:underline block cursor-pointer font-sans"
                   >
                     TIER: {user.subscription_tier === 'paid' ? 'PRO PAID' : 'STANDARD'}
                   </button>
@@ -560,7 +560,7 @@ export default function App() {
                 
                 <button
                   onClick={handleLogout}
-                  className="p-1.5 bg-[#161619] hover:bg-zinc-800 border border-zinc-800 hover:border-zinc-700 text-zinc-400 hover:text-rose-500 rounded-sm transition-colors cursor-pointer"
+                  className="p-1.5 bg-white hover:bg-rose-50 border border-slate-200 hover:border-rose-200 text-slate-400 hover:text-rose-600 rounded-lg transition-colors cursor-pointer shadow-sm"
                   title="Log out mock user"
                 >
                   <LogOut className="w-3.5 h-3.5" />
@@ -578,27 +578,27 @@ export default function App() {
           !showLogin ? (
             <LandingPage onTryDemo={() => setShowLogin(true)} />
           ) : (
-            <div className="max-w-md mx-auto bg-[#121214] border border-zinc-800 rounded-sm p-6 text-center mt-12 space-y-6 relative">
+            <div className="max-w-md mx-auto bg-white border border-slate-200 rounded-2xl p-6 text-center mt-12 space-y-6 relative shadow-md">
               <button 
                 onClick={() => setShowLogin(false)}
-                className="absolute top-4 left-4 text-[10px] font-mono text-[#d97706] hover:text-amber-500 transition-colors uppercase cursor-pointer flex items-center gap-1"
+                className="absolute top-4 left-4 text-[10px] font-sans font-semibold text-blue-600 hover:text-blue-700 transition-colors uppercase cursor-pointer flex items-center gap-1"
               >
                 &larr; BACK
               </button>
-              <div className="w-12 h-12 bg-[#d97706] rounded-sm flex items-center justify-center text-black text-sm font-mono font-bold mx-auto mt-2">
+              <div className="w-12 h-12 bg-blue-600 rounded-xl flex items-center justify-center text-white text-sm font-sans font-bold mx-auto mt-2 shadow-sm">
                 AUD
               </div>
 
               <div>
-                <h3 className="text-sm font-bold text-zinc-100 uppercase tracking-widest font-mono">Bill Auditor</h3>
-                <p className="text-[11px] text-zinc-500 mt-1 max-w-[280px] mx-auto leading-relaxed font-mono">
+                <h3 className="text-sm font-bold text-slate-800 uppercase tracking-widest font-sans">Bill Auditor</h3>
+                <p className="text-[11px] text-slate-400 mt-1 max-w-[280px] mx-auto leading-relaxed font-sans">
                   Log in securely to start auditing your transaction streams, managing AI software sprawl, and generating automated cancellation scripts.
                 </p>
               </div>
 
               <form onSubmit={handleAuth} className="space-y-4">
                 <div className="text-left">
-                  <label className="block text-[9px] font-bold text-zinc-400 uppercase tracking-wider mb-1 font-mono">
+                  <label className="block text-[9px] font-bold text-slate-500 uppercase tracking-wider mb-1 font-sans">
                     Auditor / User Email
                   </label>
                   <input
@@ -607,14 +607,14 @@ export default function App() {
                     placeholder="example@gmail.com"
                     value={emailInput}
                     onChange={(e) => setEmailInput(e.target.value)}
-                    className="w-full px-3 py-2 bg-[#161619] border border-zinc-800 rounded-sm text-xs font-mono text-zinc-200 focus:outline-none focus:border-zinc-650"
+                    className="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-lg text-xs font-sans text-slate-800 focus:outline-none focus:border-blue-400 focus:bg-white transition-all"
                   />
                 </div>
 
                 <button
                   type="submit"
                   disabled={authLoading}
-                  className="w-full py-2.5 bg-[#d97706] hover:bg-amber-600 disabled:bg-zinc-800 text-black rounded-sm text-xs font-bold font-mono uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+                  className="w-full py-2.5 bg-blue-600 hover:bg-blue-700 disabled:bg-slate-200 text-white rounded-lg text-xs font-bold font-sans uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-sm"
                 >
                   {authLoading ? (
                     <>
@@ -627,8 +627,8 @@ export default function App() {
                 </button>
               </form>
 
-              <div className="bg-[#161619] p-3 rounded-sm border border-zinc-800 text-[10px] text-zinc-500 leading-normal flex items-start gap-1.5 text-left font-mono">
-                <Info className="w-3.5 h-3.5 text-zinc-500 shrink-0 mt-0.5" />
+              <div className="bg-slate-50 p-3.5 rounded-lg border border-slate-200 text-[10px] text-slate-500 leading-normal flex items-start gap-1.5 text-left font-sans">
+                <Info className="w-3.5 h-3.5 text-slate-400 shrink-0 mt-0.5" />
                 <span>Enter any testing email to get started, then connect a bank account to generate your audit trail. No real bank required in Sandbox mode.</span>
               </div>
             </div>
@@ -656,7 +656,7 @@ export default function App() {
                     </div>
 
                     {/* Interactive App Screen Canvas */}
-                    <div className="bg-[#0e0e10] flex-1 rounded-[30px] overflow-y-auto overflow-x-hidden p-4 relative no-scrollbar flex flex-col border border-zinc-800">
+                    <div className="bg-slate-50 flex-1 rounded-[30px] overflow-y-auto overflow-x-hidden p-4 relative no-scrollbar flex flex-col border border-slate-200">
                       {/* Inner mobile app wrapper */}
                       <div className="flex-1 space-y-5 pb-8 pt-4">
                         {renderDashboardContent()}
@@ -707,10 +707,10 @@ export default function App() {
                           className="space-y-6"
                         >
                           {/* Instructions card */}
-                          <div className="bg-[#121214] text-zinc-300 rounded-sm p-6 border border-zinc-800 text-center space-y-3 relative overflow-hidden">
+                          <div className="bg-white text-slate-700 rounded-2xl p-6 border border-slate-200 text-center space-y-3 relative overflow-hidden shadow-sm">
                             <span className="text-2xl block text-center">📋</span>
-                            <h4 className="text-xs font-bold uppercase tracking-wider font-mono text-zinc-200">Subscription Details</h4>
-                            <p className="text-[11px] text-zinc-500 leading-relaxed max-w-[280px] mx-auto font-mono">
+                            <h4 className="text-xs font-bold uppercase tracking-wider font-sans text-slate-800">Subscription Details</h4>
+                            <p className="text-[11px] text-slate-400 leading-relaxed max-w-[280px] mx-auto font-sans">
                               Select a detected subscription card in the pipeline list to view historical price shifts, cancellation instructions, and access the server-side Gemini AI script drafter.
                             </p>
                           </div>

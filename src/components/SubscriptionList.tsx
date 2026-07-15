@@ -82,26 +82,26 @@ export default function SubscriptionList({ subscriptions, onSelect, selectedSubI
     <div className="space-y-5 font-sans">
       {/* Monthly Summary Cards (Dashboard Header) */}
       <div className="grid grid-cols-2 gap-3">
-        <div className="bg-[#121214] border border-zinc-800 rounded-sm p-4 text-left">
-          <span className="text-[9px] font-bold font-mono uppercase tracking-wider text-zinc-500">Monthly Spending</span>
+        <div className="bg-white border border-slate-200 rounded-2xl p-4 text-left shadow-sm">
+          <span className="text-[9px] font-bold font-sans uppercase tracking-wider text-slate-400">Monthly Spending</span>
           <div className="flex items-baseline gap-1 mt-1">
-            <span className="text-xl font-bold font-mono text-[#f4f4f6]">${totalMonthlySpend.toFixed(2)}</span>
-            <span className="text-[10px] font-mono text-zinc-500">/mo</span>
+            <span className="text-xl font-bold font-sans text-slate-800">${totalMonthlySpend.toFixed(2)}</span>
+            <span className="text-[10px] font-sans text-slate-400">/mo</span>
           </div>
-          <div className="flex items-center gap-1.5 mt-2.5 text-[9px] font-mono text-zinc-500">
-            <Clock className="w-3 h-3 text-[#d97706]" />
+          <div className="flex items-center gap-1.5 mt-2.5 text-[9px] font-sans text-slate-500">
+            <Clock className="w-3 h-3 text-blue-500" />
             <span>{subscriptions.filter(s => s.user_status !== 'cancelled' && s.user_status !== 'ignored').length} Active Commits</span>
           </div>
         </div>
 
-        <div className="bg-[#121214] border border-zinc-800 rounded-sm p-4 text-left">
-          <span className="text-[9px] font-bold font-mono uppercase tracking-wider text-zinc-500">AI Apps</span>
+        <div className="bg-white border border-slate-200 rounded-2xl p-4 text-left shadow-sm">
+          <span className="text-[9px] font-bold font-sans uppercase tracking-wider text-slate-400">AI Apps</span>
           <div className="flex items-baseline gap-1 mt-1">
-            <span className="text-xl font-bold font-mono text-[#f4f4f6]">{aiToolsCount}</span>
-            <span className="text-[10px] font-mono text-zinc-500">Active</span>
+            <span className="text-xl font-bold font-sans text-slate-800">{aiToolsCount}</span>
+            <span className="text-[10px] font-sans text-slate-400">Active</span>
           </div>
-          <div className="flex items-center gap-1.5 mt-2.5 text-[9px] font-mono text-zinc-500">
-            <span className="w-1.5 h-1.5 bg-[#d97706] rounded-full" />
+          <div className="flex items-center gap-1.5 mt-2.5 text-[9px] font-sans text-slate-500">
+            <span className="w-1.5 h-1.5 bg-blue-500 rounded-full" />
             <span>SaaS Sprawl Detector</span>
           </div>
         </div>
@@ -110,15 +110,15 @@ export default function SubscriptionList({ subscriptions, onSelect, selectedSubI
       {/* Categories & Filter Headers */}
       <div className="space-y-3">
         <div className="flex items-center justify-between">
-          <span className="text-xs font-bold font-mono uppercase tracking-widest text-zinc-300">Subscriptions</span>
+          <span className="text-xs font-bold font-sans uppercase tracking-wider text-slate-500">Subscriptions</span>
           
           {/* Sorting Dropdown */}
-          <div className="flex items-center gap-1.5 bg-[#121214] border border-zinc-800 px-2.5 py-1 rounded-sm">
-            <ArrowUpDown className="w-3 h-3 text-zinc-500" />
+          <div className="flex items-center gap-1.5 bg-white border border-slate-200 px-2.5 py-1 rounded-lg shadow-sm">
+            <ArrowUpDown className="w-3 h-3 text-slate-400" />
             <select 
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as SortOption)}
-              className="text-[10px] font-mono text-zinc-300 bg-transparent border-none outline-none cursor-pointer"
+              className="text-[10px] font-sans text-slate-600 bg-transparent border-none outline-none cursor-pointer"
             >
               <option value="amount-desc">Sort: Highest Cost</option>
               <option value="amount-asc">Sort: Lowest Cost</option>
@@ -142,10 +142,10 @@ export default function SubscriptionList({ subscriptions, onSelect, selectedSubI
               <button
                 key={cat.id}
                 onClick={() => setActiveCategory(cat.id)}
-                className={`px-3 py-1.5 rounded-sm text-[10px] font-mono uppercase tracking-wider border whitespace-nowrap transition-all cursor-pointer ${
+                className={`px-3 py-1.5 rounded-lg text-[10px] font-sans uppercase tracking-wider border whitespace-nowrap transition-all cursor-pointer ${
                   isSelected 
-                    ? 'bg-[#d97706] border-[#d97706] text-black font-bold' 
-                    : 'bg-transparent border-zinc-800 text-zinc-400 hover:bg-zinc-900 hover:text-zinc-200'
+                    ? 'bg-blue-600 border-blue-600 text-white font-bold shadow-sm' 
+                    : 'bg-white border-slate-200 text-slate-500 hover:bg-slate-50 hover:text-slate-700 shadow-sm'
                 }`}
               >
                 {cat.label}
@@ -158,9 +158,9 @@ export default function SubscriptionList({ subscriptions, onSelect, selectedSubI
       {/* Subscriptions Grid / List */}
       <div className="space-y-2">
         {sortedSubs.length === 0 ? (
-          <div className="text-center py-10 bg-[#121214] border border-zinc-800 rounded-sm p-6">
-            <h4 className="text-xs font-bold font-mono uppercase tracking-wider text-zinc-300">No Audits Found</h4>
-            <p className="text-[11px] text-zinc-500 font-mono mt-1 max-w-xs mx-auto">
+          <div className="text-center py-10 bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+            <h4 className="text-xs font-bold font-sans uppercase tracking-wider text-slate-800">No Audits Found</h4>
+            <p className="text-[11px] text-slate-400 font-sans mt-1 max-w-xs mx-auto">
               {activeCategory === 'all' 
                 ? 'Link accounts to trigger background transaction parsing and discover subscription records.'
                 : `No active subscription records matched the ${activeCategory} category filter.`}
@@ -182,44 +182,44 @@ export default function SubscriptionList({ subscriptions, onSelect, selectedSubI
               <motion.div
                 key={sub.id}
                 onClick={() => onSelect(sub)}
-                className={`group flex items-center justify-between p-3.5 border transition-all duration-150 cursor-pointer text-left relative overflow-hidden rounded-sm ${
+                className={`group flex items-center justify-between p-3.5 border transition-all duration-150 cursor-pointer text-left relative overflow-hidden rounded-2xl ${
                   isSelected 
-                    ? 'bg-[#18181b] border-[#d97706]' 
-                    : 'bg-[#121214] hover:bg-[#161619] border-zinc-800 hover:border-zinc-700'
+                    ? 'bg-blue-50/50 border-blue-400 ring-1 ring-blue-400 shadow-sm' 
+                    : 'bg-white hover:bg-slate-50/80 border-slate-150 shadow-sm'
                 }`}
                 whileHover={{ y: -0.5 }}
                 whileTap={{ scale: 0.99 }}
               >
                 <div className="flex items-center gap-3">
                   {/* Small square placeholder code */}
-                  <div className="w-8 h-8 rounded-sm bg-zinc-900 border border-zinc-800 flex items-center justify-center text-[10px] font-mono text-zinc-400 shrink-0">
+                  <div className="w-8 h-8 rounded-lg bg-slate-100 border border-slate-200 flex items-center justify-center text-[10px] font-sans font-bold text-slate-600 shrink-0">
                     {getBrandIcon(sub.merchant_normalized)}
                   </div>
 
                   {/* Merchant Details */}
                   <div className="min-w-0">
                     <div className="flex items-center gap-2">
-                      <span className="text-xs font-bold text-zinc-100 truncate">
+                      <span className="text-xs font-bold text-slate-800 truncate">
                         {sub.merchant_normalized}
                       </span>
                       {hasPriceIncrease && (
-                        <span className="px-1 py-0.5 border border-red-500/50 bg-red-950/20 text-red-400 text-[8px] font-bold font-mono uppercase rounded-sm animate-pulse">
+                        <span className="px-2 py-0.5 border border-rose-200 bg-rose-50 text-rose-600 text-[8px] font-bold font-sans uppercase rounded-full animate-pulse">
                           HIKE DETECTED
                         </span>
                       )}
                       {hasPriceDecrease && (
-                        <span className="px-1 py-0.5 border border-emerald-500/50 bg-emerald-950/20 text-emerald-400 text-[8px] font-bold font-mono uppercase rounded-sm animate-pulse">
+                        <span className="px-2 py-0.5 border border-emerald-200 bg-emerald-50 text-emerald-600 text-[8px] font-bold font-sans uppercase rounded-full animate-pulse">
                           PRICE DECREASE
                         </span>
                       )}
                     </div>
                     
                     <div className="flex items-center gap-2 mt-0.5">
-                      <span className="text-[10px] text-zinc-500 font-mono uppercase">
+                      <span className="text-[10px] text-slate-400 font-sans uppercase">
                         [{getCategoryLabel(sub.category)}]
                       </span>
-                      <span className="text-[9px] text-zinc-600 font-mono">•</span>
-                      <span className="text-[10px] text-zinc-500 font-mono">
+                      <span className="text-[9px] text-slate-300 font-sans">•</span>
+                      <span className="text-[10px] text-slate-400 font-sans">
                         DUE {new Date(sub.next_expected_date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }).toUpperCase()}
                       </span>
                     </div>
@@ -229,34 +229,34 @@ export default function SubscriptionList({ subscriptions, onSelect, selectedSubI
                 {/* Amount / Action Panel Right */}
                 <div className="flex items-center gap-2 shrink-0">
                   <div className="text-right">
-                    <div className={`text-xs font-bold font-mono flex items-center justify-end gap-1 ${
-                      hasPriceIncrease ? 'text-red-400' : hasPriceDecrease ? 'text-emerald-400' : 'text-zinc-100'
+                    <div className={`text-xs font-bold font-sans flex items-center justify-end gap-1 ${
+                      hasPriceIncrease ? 'text-rose-600' : hasPriceDecrease ? 'text-emerald-600' : 'text-slate-800'
                     }`}>
                       {hasPriceIncrease && <span className="text-[9px]">▲</span>}
                       {hasPriceDecrease && <span className="text-[9px]">▼</span>}
                       <span>${sub.amount.toFixed(2)}</span>
                     </div>
-                    <div className="text-[9px] font-mono text-zinc-500 uppercase tracking-wider">
+                    <div className="text-[9px] font-sans text-slate-400 uppercase tracking-wider">
                       /{sub.cadence}
                     </div>
                   </div>
                   
-                  <ChevronRight className="w-3.5 h-3.5 text-zinc-600 group-hover:text-zinc-400 transition-colors" />
+                  <ChevronRight className="w-3.5 h-3.5 text-slate-300 group-hover:text-slate-400 transition-colors" />
                 </div>
 
                 {/* Status indicator badges */}
                 {sub.user_status === 'flagged_unused' && (
-                  <div className="absolute right-12 bottom-1 text-[8px] font-bold font-mono tracking-wider px-1 bg-[#d97706]/10 text-[#d97706] border border-[#d97706]/30 rounded-sm">
+                  <div className="absolute right-12 bottom-1 text-[8px] font-bold font-sans tracking-wider px-1.5 py-0.5 bg-amber-50 text-amber-600 border border-amber-200 rounded-md">
                     UNUSED
                   </div>
                 )}
                 {sub.user_status === 'cancelled' && (
-                  <div className="absolute right-12 bottom-1 text-[8px] font-bold font-mono tracking-wider px-1 bg-zinc-950 text-zinc-500 border border-zinc-800 rounded-sm line-through">
+                  <div className="absolute right-12 bottom-1 text-[8px] font-bold font-sans tracking-wider px-1.5 py-0.5 bg-slate-100 text-slate-400 border border-slate-200 rounded-md line-through">
                     CANCELLED
                   </div>
                 )}
                 {sub.user_status === 'ignored' && (
-                  <div className="absolute right-12 bottom-1 text-[8px] font-bold font-mono tracking-wider px-1 bg-zinc-950 text-zinc-500 border border-zinc-800 rounded-sm">
+                  <div className="absolute right-12 bottom-1 text-[8px] font-bold font-sans tracking-wider px-1.5 py-0.5 bg-slate-100 text-slate-500 border border-slate-200 rounded-md">
                     IGNORED
                   </div>
                 )}

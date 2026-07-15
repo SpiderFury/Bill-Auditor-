@@ -136,24 +136,24 @@ export default function SubscriptionDetail({
   const getStatusButtonClass = (btnStatus: string, activeStatus: string) => {
     if (activeStatus === btnStatus) {
       switch (btnStatus) {
-        case 'active': return 'bg-zinc-800 border-zinc-600 text-zinc-100';
-        case 'flagged_unused': return 'bg-[#d97706]/10 border-[#d97706] text-[#d97706]';
-        case 'cancelled': return 'bg-zinc-900 border-zinc-800 text-zinc-500 line-through';
-        default: return 'bg-zinc-900 border-zinc-800 text-zinc-400';
+        case 'active': return 'bg-blue-50 border-blue-200 text-blue-700 shadow-sm';
+        case 'flagged_unused': return 'bg-amber-50 border-amber-200 text-amber-700 shadow-sm';
+        case 'cancelled': return 'bg-slate-100 border-slate-200 text-slate-400 line-through';
+        default: return 'bg-slate-100 border-slate-200 text-slate-500';
       }
     }
-    return 'bg-transparent border-zinc-800 text-zinc-400 hover:bg-zinc-900/50 hover:text-zinc-200';
+    return 'bg-white border-slate-200 text-slate-500 hover:bg-slate-50 hover:text-slate-700 shadow-sm';
   };
 
   return (
-    <div className="bg-[#121214] rounded-sm border border-zinc-800 overflow-hidden font-sans flex flex-col h-full max-h-[85vh] md:max-h-none">
+    <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden font-sans flex flex-col h-full max-h-[85vh] md:max-h-none shadow-md">
       {/* Detail Header Panel */}
-      <div className="bg-[#161619] p-5 border-b border-zinc-800 relative shrink-0">
+      <div className="bg-slate-50 p-5 border-b border-slate-200 relative shrink-0">
         <div className="absolute top-4 right-4">
           {onClose && (
             <button 
               onClick={onClose}
-              className="w-7 h-7 bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-zinc-200 flex items-center justify-center rounded-sm transition-colors cursor-pointer"
+              className="w-7 h-7 bg-white border border-slate-200 text-slate-400 hover:text-slate-600 flex items-center justify-center rounded-lg transition-colors cursor-pointer shadow-sm"
             >
               <X className="w-3.5 h-3.5" />
             </button>
@@ -161,27 +161,27 @@ export default function SubscriptionDetail({
         </div>
 
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-sm bg-zinc-900 border border-zinc-800 flex items-center justify-center text-xs font-mono text-zinc-400">
+          <div className="w-10 h-10 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-xs font-sans font-bold text-slate-500 shadow-sm">
             {subscription.category === 'ai_tools' ? 'AI' : 'SaaS'}
           </div>
           <div>
-            <span className="text-[9px] uppercase font-bold text-[#d97706] font-mono tracking-wider">Audit Investigation</span>
-            <h3 className="text-sm font-bold text-[#f4f4f6] font-mono tracking-tight">{subscription.merchant_normalized}</h3>
+            <span className="text-[9px] uppercase font-bold text-blue-600 font-sans tracking-wider">Audit Investigation</span>
+            <h3 className="text-sm font-bold text-slate-800 font-sans tracking-tight">{subscription.merchant_normalized}</h3>
           </div>
         </div>
 
-        <div className="grid grid-cols-3 gap-3 mt-5 pt-4 border-t border-zinc-800">
+        <div className="grid grid-cols-3 gap-3 mt-5 pt-4 border-t border-slate-200">
           <div>
-            <span className="text-[9px] text-zinc-500 block font-mono uppercase tracking-wider">Active Rate</span>
-            <span className="text-sm font-bold font-mono text-[#f4f4f6] mt-0.5 block">${subscription.amount.toFixed(2)}</span>
+            <span className="text-[9px] text-slate-400 block font-sans uppercase tracking-wider">Active Rate</span>
+            <span className="text-sm font-bold font-sans text-slate-800 mt-0.5 block">${subscription.amount.toFixed(2)}</span>
           </div>
           <div>
-            <span className="text-[9px] text-zinc-500 block font-mono uppercase tracking-wider">Interval</span>
-            <span className="text-xs font-bold uppercase tracking-wider text-zinc-300 mt-1 block font-mono">{subscription.cadence}</span>
+            <span className="text-[9px] text-slate-400 block font-sans uppercase tracking-wider">Interval</span>
+            <span className="text-xs font-bold uppercase tracking-wider text-slate-600 mt-1 block font-sans">{subscription.cadence}</span>
           </div>
           <div>
-            <span className="text-[9px] text-zinc-500 block font-mono uppercase tracking-wider">Next Ingress</span>
-            <span className="text-xs font-bold text-[#d97706] mt-1 block font-mono uppercase">
+            <span className="text-[9px] text-slate-400 block font-sans uppercase tracking-wider">Next Ingress</span>
+            <span className="text-xs font-bold text-blue-600 mt-1 block font-sans uppercase">
               {new Date(subscription.next_expected_date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }).toUpperCase()}
             </span>
           </div>
@@ -198,7 +198,7 @@ export default function SubscriptionDetail({
 
         {/* 2. Tracker Status Segment */}
         <div className="space-y-2.5">
-          <span className="text-[10px] font-bold text-zinc-500 uppercase tracking-widest block font-mono">Verify Audit Status</span>
+          <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block font-sans">Verify Audit Status</span>
           <div className="grid grid-cols-2 gap-2">
             {[
               { id: 'active', label: 'Still Using', icon: <CheckCircle className="w-3.5 h-3.5" /> },
@@ -209,7 +209,7 @@ export default function SubscriptionDetail({
               <button
                 key={st.id}
                 onClick={() => onStatusUpdate(subscription.id, st.id as any)}
-                className={`flex items-center justify-center gap-1.5 px-2 py-2 border text-[10px] font-mono font-bold uppercase rounded-sm cursor-pointer transition-all ${getStatusButtonClass(st.id, subscription.user_status)}`}
+                className={`flex items-center justify-center gap-1.5 px-2 py-2 border text-[10px] font-sans font-bold uppercase rounded-xl cursor-pointer transition-all ${getStatusButtonClass(st.id, subscription.user_status)}`}
               >
                 {st.icon}
                 {st.label}
@@ -220,27 +220,27 @@ export default function SubscriptionDetail({
 
         {/* 3. One-Tap Cancel Assist Segment */}
         {subscription.user_status !== 'ignored' ? (
-          <div className="bg-[#161619] border border-zinc-800 p-4 rounded-sm space-y-3">
+          <div className="bg-slate-50 border border-slate-200 p-4 rounded-2xl space-y-3 shadow-sm">
             <div className="flex justify-between items-center flex-wrap gap-2">
-              <span className="text-xs font-bold text-zinc-300 flex items-center gap-1.5 font-mono uppercase tracking-wider">
-                <Trash2 className="w-3.5 h-3.5 text-[#d97706]" />
+              <span className="text-xs font-bold text-slate-700 flex items-center gap-1.5 font-sans uppercase tracking-wider">
+                <Trash2 className="w-3.5 h-3.5 text-blue-600" />
                 {isUtility ? 'Bill Dispute Assist' : (isTransactional ? 'Budget Optimization Assist' : 'Cancellation Assist')}
               </span>
               <div className="flex items-center gap-2">
                 {guide && guide.difficulty && (
-                  <span className={`text-[8px] font-bold font-mono px-1.5 py-0.5 border rounded-sm tracking-wide uppercase ${
+                  <span className={`text-[8px] font-bold font-sans px-2.5 py-0.5 border rounded-full tracking-wide uppercase ${
                     guide.difficulty.toLowerCase().includes('easy') 
-                      ? 'bg-emerald-950/40 text-emerald-400 border-emerald-800/60'
+                      ? 'bg-emerald-50 text-emerald-700 border-emerald-250'
                       : guide.difficulty.toLowerCase().includes('call')
-                      ? 'bg-amber-950/40 text-amber-400 border-amber-800/60'
+                      ? 'bg-amber-50 text-amber-700 border-amber-250'
                       : guide.difficulty.toLowerCase().includes('visit')
-                      ? 'bg-sky-950/40 text-sky-400 border-sky-800/60'
-                      : 'bg-rose-950/40 text-rose-400 border-rose-800/60'
+                      ? 'bg-sky-50 text-sky-700 border-sky-250'
+                      : 'bg-rose-50 text-rose-700 border-rose-250'
                   }`}>
                     {guide.difficulty}
                   </span>
                 )}
-                {loadingGuide && <Loader2 className="w-3 h-3 text-zinc-500 animate-spin" />}
+                {loadingGuide && <Loader2 className="w-3 h-3 text-slate-400 animate-spin" />}
               </div>
             </div>
 
@@ -248,12 +248,12 @@ export default function SubscriptionDetail({
               <div className="space-y-3">
                 {/* Verification Status Label */}
                 {guide.is_verified ? (
-                  <div className="text-[9px] font-mono text-emerald-400 font-bold bg-emerald-950/20 border border-emerald-900/30 px-2 py-1 rounded-sm flex items-center gap-1">
+                  <div className="text-[9px] font-sans text-emerald-700 font-bold bg-emerald-50 border border-emerald-250 px-2 py-1 rounded-lg flex items-center gap-1">
                     <span>✓</span> {isUtility ? 'Verified Utility Steps' : (isTransactional ? 'Verified Budget Steps' : 'Verified Merchant Steps')}
                   </div>
                 ) : (
-                  <div className="bg-amber-950/15 border border-amber-900/30 rounded-sm p-2 text-[10px] text-amber-200/90 font-mono leading-normal flex items-start gap-1.5">
-                    <AlertTriangle className="w-3.5 h-3.5 text-[#d97706] shrink-0 mt-0.5" />
+                  <div className="bg-amber-50 border border-amber-250 rounded-xl p-2.5 text-[10px] text-amber-800 font-sans leading-normal flex items-start gap-1.5">
+                    <AlertTriangle className="w-3.5 h-3.5 text-amber-600 shrink-0 mt-0.5" />
                     <span>
                       {isUtility 
                         ? "We don't have verified rate negotiation steps for this utility yet — here's our best general guidance." 
@@ -264,7 +264,7 @@ export default function SubscriptionDetail({
                   </div>
                 )}
 
-                <p className="text-[11px] text-zinc-400 leading-relaxed bg-[#121214] p-3 rounded-sm border border-zinc-800 font-mono">
+                <p className="text-[11px] text-slate-600 leading-relaxed bg-white p-3.5 rounded-xl border border-slate-150 font-sans shadow-sm">
                   {guide.instructions}
                 </p>
 
@@ -275,7 +275,7 @@ export default function SubscriptionDetail({
                       href={guide.url}
                       target="_blank"
                       rel="noreferrer noopener"
-                      className="flex-1 py-2 bg-transparent border border-zinc-700 hover:border-[#d97706] text-zinc-300 hover:text-[#d97706] rounded-sm text-xs font-mono font-bold flex items-center justify-center gap-1.5 transition-all"
+                      className="flex-1 py-2 bg-white border border-slate-200 hover:border-blue-400 text-slate-700 hover:text-blue-600 rounded-xl text-xs font-sans font-bold flex items-center justify-center gap-1.5 transition-all shadow-sm"
                     >
                       <span>Direct Cancel Link</span>
                       <ExternalLink className="w-3 h-3" />
@@ -285,7 +285,7 @@ export default function SubscriptionDetail({
                   {guide.method === 'phone' && guide.phone_number && (
                     <a
                       href={`tel:${guide.phone_number}`}
-                      className="flex-1 py-2 bg-transparent border border-zinc-700 hover:border-[#d97706] text-zinc-300 hover:text-[#d97706] rounded-sm text-xs font-mono font-bold flex items-center justify-center gap-1.5 transition-all"
+                      className="flex-1 py-2 bg-white border border-slate-200 hover:border-blue-400 text-slate-700 hover:text-blue-600 rounded-xl text-xs font-sans font-bold flex items-center justify-center gap-1.5 transition-all shadow-sm"
                     >
                       <Phone className="w-3 h-3" />
                       <span>Call Support ({guide.phone_number})</span>
@@ -297,7 +297,7 @@ export default function SubscriptionDetail({
                       href={guide.url}
                       target="_blank"
                       rel="noreferrer noopener"
-                      className="flex-1 py-2 bg-transparent border border-zinc-700 hover:border-[#d97706] text-zinc-300 hover:text-[#d97706] rounded-sm text-xs font-mono font-bold flex items-center justify-center gap-1.5 transition-all"
+                      className="flex-1 py-2 bg-white border border-slate-200 hover:border-blue-400 text-slate-700 hover:text-blue-600 rounded-xl text-xs font-sans font-bold flex items-center justify-center gap-1.5 transition-all shadow-sm"
                     >
                       <MessageSquare className="w-3.5 h-3.5" />
                       <span>Open Live Chat</span>
@@ -307,47 +307,47 @@ export default function SubscriptionDetail({
                 </div>
 
                 {guide.script_tip && (
-                  <div className="text-[10px] text-zinc-500 leading-relaxed font-mono mt-1 pt-1 border-t border-zinc-800">
-                    <span className="font-bold text-[#d97706] uppercase tracking-wider block mb-0.5">Strategy Tip:</span>
+                  <div className="text-[10px] text-slate-500 leading-relaxed font-sans mt-1 pt-2.5 border-t border-slate-200">
+                    <span className="font-bold text-amber-600 uppercase tracking-wider block mb-0.5">Strategy Tip:</span>
                     {guide.script_tip}
                   </div>
                 )}
               </div>
             ) : (
-              <p className="text-[11px] text-zinc-500 font-mono">No direct cancel recipe loaded. Use the Gemini AI drafter below to generate a professional message.</p>
+              <p className="text-[11px] text-slate-400 font-sans">No direct cancel recipe loaded. Use the Gemini AI drafter below to generate a professional message.</p>
             )}
           </div>
         ) : (
-          <div className="bg-[#161619] border border-zinc-800 p-4 rounded-sm text-center font-mono">
-            <span className="text-[#d97706] text-xs font-bold block mb-1 uppercase tracking-wider">Audit Status: Ignored</span>
-            <p className="text-[10px] text-zinc-500 leading-normal">This subscription is ignored and permanently excluded from your monthly committed spend, active counts, and audits.</p>
+          <div className="bg-slate-50 border border-slate-200 p-4 rounded-2xl text-center font-sans shadow-sm">
+            <span className="text-slate-500 text-xs font-bold block mb-1 uppercase tracking-wider">Audit Status: Ignored</span>
+            <p className="text-[10px] text-slate-400 leading-normal">This subscription is ignored and permanently excluded from your monthly committed spend, active counts, and audits.</p>
           </div>
         )}
 
         {/* 4. Gemini Premium Copilot Segment */}
         {subscription.user_status !== 'ignored' && (
-          <div className="border border-zinc-800 bg-[#161619] p-4 rounded-sm space-y-3">
+          <div className="border border-slate-200 bg-slate-50 p-4 rounded-2xl space-y-3 shadow-sm">
             
             <div className="flex items-center justify-between">
-              <span className="text-xs font-mono font-bold text-zinc-300 uppercase tracking-wider">
+              <span className="text-xs font-sans font-bold text-slate-700 uppercase tracking-wider">
                 {isUtility ? 'Gemini AI Bill Dispute Advocate' : (isTransactional ? 'Gemini AI Budget Advocate' : 'Gemini AI Script Advocate')}
               </span>
               
               {isPaidTier ? (
-                <span className="text-[8px] bg-zinc-800 text-[#d97706] border border-zinc-700 font-mono font-bold px-1.5 py-0.5 rounded-sm uppercase tracking-wider">
+                <span className="text-[8px] bg-blue-50 text-blue-600 border border-blue-200 font-sans font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">
                   PRO ACTIVE
                 </span>
               ) : (
                 <button 
                   onClick={onUpgradePrompt}
-                  className="text-[8px] bg-[#d97706] hover:bg-amber-600 text-black font-mono font-bold px-1.5 py-0.5 rounded-sm uppercase tracking-wider cursor-pointer"
+                  className="text-[8px] bg-blue-600 hover:bg-blue-700 text-white font-sans font-bold px-2 py-1 rounded-full uppercase tracking-wider cursor-pointer shadow-sm"
                 >
                   PRO UPGRADE
                 </button>
               )}
             </div>
 
-            <p className="text-[10px] text-zinc-500 font-mono leading-relaxed">
+            <p className="text-[10px] text-slate-400 font-sans leading-relaxed">
               {isUtility 
                 ? 'Generate custom, highly persuasive dispute and negotiation letters server-side via Gemini AI based on your financial goals.' 
                 : isTransactional
@@ -358,13 +358,13 @@ export default function SubscriptionDetail({
             {isPaidTier ? (
               <div className="space-y-3 pt-1">
                 <div>
-                  <label className="block text-[9px] font-bold text-zinc-500 uppercase tracking-wider mb-1 font-mono">
+                  <label className="block text-[9px] font-bold text-slate-400 uppercase tracking-wider mb-1 font-sans">
                     {isUtility ? 'Dispute Context' : (isTransactional ? 'Savings Motivation' : 'Cancellation Motive')}
                   </label>
                   <select
                     value={selectedReason}
                     onChange={(e) => setSelectedReason(e.target.value)}
-                    className="w-full px-2.5 py-1.5 bg-[#121214] border border-zinc-800 rounded-sm text-xs font-mono text-zinc-300 focus:outline-none focus:border-zinc-750 cursor-pointer"
+                    className="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-xs font-sans text-slate-700 focus:outline-none focus:border-blue-400 cursor-pointer shadow-sm"
                   >
                     {reasonsList.map((reason) => (
                       <option key={reason} value={reason}>{reason}</option>
@@ -375,7 +375,7 @@ export default function SubscriptionDetail({
                 <button
                   onClick={handleGenerateScript}
                   disabled={loadingScript}
-                  className="w-full py-2.5 bg-[#d97706] hover:bg-amber-600 disabled:bg-zinc-800 disabled:text-zinc-600 text-black rounded-sm text-xs font-bold font-mono uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+                  className="w-full py-2.5 bg-blue-600 hover:bg-blue-700 disabled:bg-slate-100 disabled:text-slate-400 text-white rounded-xl text-xs font-bold font-sans uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-md shadow-blue-600/10"
                 >
                   {loadingScript ? (
                     <>
@@ -392,29 +392,29 @@ export default function SubscriptionDetail({
                     <motion.div
                       initial={{ opacity: 0, y: 10 }}
                       animate={{ opacity: 1, y: 0 }}
-                      className="space-y-3 pt-3 border-t border-zinc-800"
+                      className="space-y-3 pt-3 border-t border-slate-200"
                     >
                       <div className="relative">
-                        <pre className="bg-[#121214] p-3 rounded-sm border border-zinc-850 text-[10px] text-zinc-300 whitespace-pre-wrap font-mono leading-relaxed max-h-48 overflow-y-auto">
+                        <pre className="bg-white p-3 rounded-xl border border-slate-200 text-[10px] text-slate-600 whitespace-pre-wrap font-sans leading-relaxed max-h-48 overflow-y-auto shadow-sm">
                           {generatedScript}
                         </pre>
                         <button
                           onClick={handleCopy}
-                          className="absolute top-2 right-2 p-1.5 bg-zinc-900 border border-zinc-800 hover:bg-zinc-800 text-zinc-400 hover:text-zinc-200 rounded-sm transition-colors cursor-pointer"
+                          className="absolute top-2 right-2 p-1.5 bg-slate-50 border border-slate-200 hover:bg-slate-100 text-slate-400 hover:text-slate-600 rounded-lg transition-colors cursor-pointer"
                           title="Copy to clipboard"
                         >
-                          {copied ? <Check className="w-3 h-3 text-[#d97706]" /> : <Copy className="w-3 h-3" />}
+                          {copied ? <Check className="w-3 h-3 text-emerald-600" /> : <Copy className="w-3 h-3" />}
                         </button>
                       </div>
 
                       {negotiationTips.length > 0 && (
-                        <div className="bg-[#121214] p-3 rounded-sm border border-zinc-850 space-y-1.5 text-left font-mono">
-                          <span className="text-[9px] font-bold text-[#d97706] uppercase tracking-wider block">
+                        <div className="bg-white p-3.5 rounded-xl border border-slate-150 space-y-1.5 text-left font-sans shadow-sm">
+                          <span className="text-[9px] font-bold text-blue-600 uppercase tracking-wider block">
                             {isUtility ? '🗣️ AUDITOR DISPUTE TIPS:' : (isTransactional ? '🗣️ BUDGET OPTIMIZATION TIPS:' : '🗣️ AUDITOR DISPUTE TIPS:')}
                           </span>
-                          <ul className="list-disc list-inside text-[10px] text-zinc-400 space-y-1 pl-1 leading-normal">
+                          <ul className="list-disc list-inside text-[10px] text-slate-500 space-y-1 pl-1 leading-normal">
                             {negotiationTips.map((tip, idx) => (
-                              <li key={idx} className="marker:text-zinc-600">{tip}</li>
+                              <li key={idx} className="marker:text-slate-300">{tip}</li>
                             ))}
                           </ul>
                         </div>
@@ -424,15 +424,15 @@ export default function SubscriptionDetail({
                 </AnimatePresence>
               </div>
             ) : (
-              <div className="bg-[#121214] border border-zinc-800 p-4 rounded-sm text-center space-y-3 font-mono">
+              <div className="bg-white border border-slate-200 p-6 rounded-xl text-center space-y-3 font-sans shadow-sm">
                 <span className="text-lg">🔒</span>
-                <h4 className="text-xs font-bold text-zinc-300 uppercase tracking-wider">Upgrade to unlock AI scripts</h4>
-                <p className="text-[10px] text-zinc-500 max-w-[240px] mx-auto leading-normal">
+                <h4 className="text-xs font-bold text-slate-700 uppercase tracking-wider">Upgrade to unlock AI scripts</h4>
+                <p className="text-[10px] text-slate-400 max-w-[240px] mx-auto leading-normal font-sans">
                   Unlock infinite Gemini-generated dispute and negotiation scripts, real-time rate inflation warning monitors, and priority negotiation tips.
                 </p>
                 <button
                   onClick={onUpgradePrompt}
-                  className="px-4 py-1.5 bg-[#d97706] hover:bg-amber-600 text-black rounded-sm text-[10px] font-bold uppercase tracking-wider transition-all cursor-pointer"
+                  className="px-4 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-[10px] font-bold uppercase tracking-wider transition-all cursor-pointer shadow-sm"
                 >
                   VIEW PLAN METRICS
                 </button>
