@@ -1433,12 +1433,26 @@ app.post("/api/feedback", (req, res) => {
 });
 
 app.get("/api/feedback", (req, res) => {
+  const providedPassword = req.headers["x-admin-password"];
+  const adminPassword = process.env.FEEDBACK_ADMIN_PASSWORD || "admin123";
+  
+  if (providedPassword !== adminPassword) {
+    return res.status(401).json({ success: false, error: "Unauthorized access" });
+  }
+
   const db = loadDb();
   res.json({ success: true, feedback: db.feedback || [] });
 });
 
 app.delete("/api/feedback/:id", (req, res) => {
   const { id } = req.params;
+  const providedPassword = req.headers["x-admin-password"];
+  const adminPassword = process.env.FEEDBACK_ADMIN_PASSWORD || "admin123";
+
+  if (providedPassword !== adminPassword) {
+    return res.status(401).json({ success: false, error: "Unauthorized access" });
+  }
+
   const db = loadDb();
   if (db.feedback) {
     db.feedback = db.feedback.filter((fb) => fb.id !== id);

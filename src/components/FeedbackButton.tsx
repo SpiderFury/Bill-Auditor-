@@ -147,11 +147,6 @@ export default function FeedbackButton({ userEmail }: FeedbackButtonProps) {
                 </form>
               )}
             </div>
-
-            {/* Footer admin indicator */}
-            <div className="px-4 py-2 bg-slate-50 border-t border-slate-150 text-[8px] text-slate-400 text-center font-mono">
-              Admin access: <span className="font-bold">/feedback-log</span>
-            </div>
           </motion.div>
         )}
       </AnimatePresence>

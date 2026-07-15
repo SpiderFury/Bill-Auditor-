@@ -21,6 +21,7 @@ interface FeedbackLogProps {
 
 export default function FeedbackLog({ onGoBack }: FeedbackLogProps) {
   const [password, setPassword] = useState('');
+  const [activePassword, setActivePassword] = useState('');
   const [isUnlocked, setIsUnlocked] = useState(false);
   const [passwordError, setPasswordError] = useState(false);
 
@@ -29,10 +30,20 @@ export default function FeedbackLog({ onGoBack }: FeedbackLogProps) {
   const [searchQuery, setSearchQuery] = useState('');
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
-  const fetchFeedbacks = async () => {
+  const fetchFeedbacks = async (passToUse?: string) => {
+    const pwd = passToUse !== undefined ? passToUse : activePassword;
+    if (!pwd) return false;
+
     setLoading(true);
     try {
-      const res = await fetch('/api/feedback');
+      const res = await fetch('/api/feedback', {
+        headers: {
+          'X-Admin-Password': pwd
+        }
+      });
+      if (!res.ok) {
+        throw new Error('Unauthorized');
+      }
       const data = await res.json();
       if (data.success) {
         // Sort newest first
@@ -40,23 +51,21 @@ export default function FeedbackLog({ onGoBack }: FeedbackLogProps) {
           (a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime()
         );
         setFeedbacks(sorted);
+        return true;
       }
     } catch (err) {
       console.error('Failed to load feedback logs:', err);
+      return false;
     } finally {
       setLoading(false);
     }
   };
 
-  useEffect(() => {
-    if (isUnlocked) {
-      fetchFeedbacks();
-    }
-  }, [isUnlocked]);
-
-  const handleUnlock = (e: React.FormEvent) => {
+  const handleUnlock = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (password === 'admin123') {
+    const success = await fetchFeedbacks(password);
+    if (success) {
+      setActivePassword(password);
       setIsUnlocked(true);
       setPasswordError(false);
     } else {
@@ -71,6 +80,9 @@ export default function FeedbackLog({ onGoBack }: FeedbackLogProps) {
     try {
       const res = await fetch(`/api/feedback/${id}`, {
         method: 'DELETE',
+        headers: {
+          'X-Admin-Password': activePassword
+        }
       });
       const data = await res.json();
       if (data.success) {
@@ -192,7 +204,7 @@ export default function FeedbackLog({ onGoBack }: FeedbackLogProps) {
 
         <div className="flex items-center gap-2">
           <button
-            onClick={fetchFeedbacks}
+            onClick={() => fetchFeedbacks()}
             disabled={loading}
             className="p-2 bg-white border border-slate-200 hover:border-emerald-400 hover:text-emerald-600 text-slate-500 rounded-xl transition-all cursor-pointer shadow-sm"
             title="Refresh logs"
