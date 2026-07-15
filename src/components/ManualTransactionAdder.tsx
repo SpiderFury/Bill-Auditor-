@@ -71,7 +71,7 @@ export default function ManualTransactionAdder({ userId, onTransactionAdded }: M
               value={merchant}
               onChange={(e) => setMerchant(e.target.value)}
               placeholder="e.g. NETFLIX.COM"
-              className="w-full px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-sans text-slate-700 focus:outline-none focus:border-blue-400 shadow-inner"
+              className="w-full px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-sans text-slate-700 focus:outline-none focus:border-emerald-400 shadow-inner"
             />
           </div>
 
@@ -82,7 +82,7 @@ export default function ManualTransactionAdder({ userId, onTransactionAdded }: M
             <select
               value={category}
               onChange={(e) => setCategory(e.target.value)}
-              className="w-full px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-sans text-slate-700 focus:outline-none focus:border-blue-400 cursor-pointer shadow-inner"
+              className="w-full px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-sans text-slate-700 focus:outline-none focus:border-emerald-400 cursor-pointer shadow-inner"
             >
               <option value="ai_tools">AI Tools</option>
               <option value="streaming">Streaming Media</option>
@@ -104,7 +104,7 @@ export default function ManualTransactionAdder({ userId, onTransactionAdded }: M
                 required
                 value={date}
                 onChange={(e) => setDate(e.target.value)}
-                className="w-full px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-sans text-slate-700 focus:outline-none focus:border-blue-400 shadow-inner"
+                className="w-full px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-sans text-slate-700 focus:outline-none focus:border-emerald-400 shadow-inner"
               />
             </div>
           </div>
@@ -121,7 +121,7 @@ export default function ManualTransactionAdder({ userId, onTransactionAdded }: M
                 value={amount}
                 onChange={(e) => setAmount(e.target.value)}
                 placeholder="20.00"
-                className="w-full px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-sans text-slate-700 focus:outline-none focus:border-blue-400 font-sans shadow-inner"
+                className="w-full px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-sans text-slate-700 focus:outline-none focus:border-emerald-400 font-sans shadow-inner"
               />
             </div>
           </div>
@@ -130,7 +130,7 @@ export default function ManualTransactionAdder({ userId, onTransactionAdded }: M
         <button
           type="submit"
           disabled={loading}
-          className="w-full py-2.5 bg-blue-600 hover:bg-blue-700 disabled:bg-slate-200 text-white rounded-xl text-xs font-bold font-sans uppercase tracking-wide transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-sm shadow-blue-600/10"
+          className="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-200 text-white rounded-xl text-xs font-bold font-sans uppercase tracking-wide transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-sm shadow-emerald-600/10"
         >
           {loading ? (
             <>

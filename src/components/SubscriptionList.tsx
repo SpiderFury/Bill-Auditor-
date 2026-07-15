@@ -89,7 +89,7 @@ export default function SubscriptionList({ subscriptions, onSelect, selectedSubI
             <span className="text-[10px] font-sans text-slate-400">/mo</span>
           </div>
           <div className="flex items-center gap-1.5 mt-2.5 text-[9px] font-sans text-slate-500">
-            <Clock className="w-3 h-3 text-blue-500" />
+            <Clock className="w-3 h-3 text-emerald-600" />
             <span>{subscriptions.filter(s => s.user_status !== 'cancelled' && s.user_status !== 'ignored').length} Active Commits</span>
           </div>
         </div>
@@ -101,7 +101,7 @@ export default function SubscriptionList({ subscriptions, onSelect, selectedSubI
             <span className="text-[10px] font-sans text-slate-400">Active</span>
           </div>
           <div className="flex items-center gap-1.5 mt-2.5 text-[9px] font-sans text-slate-500">
-            <span className="w-1.5 h-1.5 bg-blue-500 rounded-full" />
+            <span className="w-1.5 h-1.5 bg-emerald-500 rounded-full" />
             <span>SaaS Sprawl Detector</span>
           </div>
         </div>
@@ -144,7 +144,7 @@ export default function SubscriptionList({ subscriptions, onSelect, selectedSubI
                 onClick={() => setActiveCategory(cat.id)}
                 className={`px-3 py-1.5 rounded-lg text-[10px] font-sans uppercase tracking-wider border whitespace-nowrap transition-all cursor-pointer ${
                   isSelected 
-                    ? 'bg-blue-600 border-blue-600 text-white font-bold shadow-sm' 
+                    ? 'bg-emerald-600 border-emerald-600 text-white font-bold shadow-sm' 
                     : 'bg-white border-slate-200 text-slate-500 hover:bg-slate-50 hover:text-slate-700 shadow-sm'
                 }`}
               >
@@ -184,7 +184,7 @@ export default function SubscriptionList({ subscriptions, onSelect, selectedSubI
                 onClick={() => onSelect(sub)}
                 className={`group flex items-center justify-between p-3.5 border transition-all duration-150 cursor-pointer text-left relative overflow-hidden rounded-2xl ${
                   isSelected 
-                    ? 'bg-blue-50/50 border-blue-400 ring-1 ring-blue-400 shadow-sm' 
+                    ? 'bg-emerald-50/50 border-emerald-400 ring-1 ring-emerald-400 shadow-sm' 
                     : 'bg-white hover:bg-slate-50/80 border-slate-150 shadow-sm'
                 }`}
                 whileHover={{ y: -0.5 }}

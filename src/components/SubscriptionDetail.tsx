@@ -136,7 +136,7 @@ export default function SubscriptionDetail({
   const getStatusButtonClass = (btnStatus: string, activeStatus: string) => {
     if (activeStatus === btnStatus) {
       switch (btnStatus) {
-        case 'active': return 'bg-blue-50 border-blue-200 text-blue-700 shadow-sm';
+        case 'active': return 'bg-emerald-50 border-emerald-200 text-emerald-700 shadow-sm';
         case 'flagged_unused': return 'bg-amber-50 border-amber-200 text-amber-700 shadow-sm';
         case 'cancelled': return 'bg-slate-100 border-slate-200 text-slate-400 line-through';
         default: return 'bg-slate-100 border-slate-200 text-slate-500';
@@ -165,7 +165,7 @@ export default function SubscriptionDetail({
             {subscription.category === 'ai_tools' ? 'AI' : 'SaaS'}
           </div>
           <div>
-            <span className="text-[9px] uppercase font-bold text-blue-600 font-sans tracking-wider">Audit Investigation</span>
+            <span className="text-[9px] uppercase font-bold text-emerald-600 font-sans tracking-wider">Audit Investigation</span>
             <h3 className="text-sm font-bold text-slate-800 font-sans tracking-tight">{subscription.merchant_normalized}</h3>
           </div>
         </div>
@@ -181,7 +181,7 @@ export default function SubscriptionDetail({
           </div>
           <div>
             <span className="text-[9px] text-slate-400 block font-sans uppercase tracking-wider">Next Ingress</span>
-            <span className="text-xs font-bold text-blue-600 mt-1 block font-sans uppercase">
+            <span className="text-xs font-bold text-emerald-600 mt-1 block font-sans uppercase">
               {new Date(subscription.next_expected_date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }).toUpperCase()}
             </span>
           </div>
@@ -223,7 +223,7 @@ export default function SubscriptionDetail({
           <div className="bg-slate-50 border border-slate-200 p-4 rounded-2xl space-y-3 shadow-sm">
             <div className="flex justify-between items-center flex-wrap gap-2">
               <span className="text-xs font-bold text-slate-700 flex items-center gap-1.5 font-sans uppercase tracking-wider">
-                <Trash2 className="w-3.5 h-3.5 text-blue-600" />
+                <Trash2 className="w-3.5 h-3.5 text-emerald-600" />
                 {isUtility ? 'Bill Dispute Assist' : (isTransactional ? 'Budget Optimization Assist' : 'Cancellation Assist')}
               </span>
               <div className="flex items-center gap-2">
@@ -275,7 +275,7 @@ export default function SubscriptionDetail({
                       href={guide.url}
                       target="_blank"
                       rel="noreferrer noopener"
-                      className="flex-1 py-2 bg-white border border-slate-200 hover:border-blue-400 text-slate-700 hover:text-blue-600 rounded-xl text-xs font-sans font-bold flex items-center justify-center gap-1.5 transition-all shadow-sm"
+                      className="flex-1 py-2 bg-white border border-slate-200 hover:border-emerald-400 text-slate-700 hover:text-emerald-600 rounded-xl text-xs font-sans font-bold flex items-center justify-center gap-1.5 transition-all shadow-sm"
                     >
                       <span>Direct Cancel Link</span>
                       <ExternalLink className="w-3 h-3" />
@@ -285,7 +285,7 @@ export default function SubscriptionDetail({
                   {guide.method === 'phone' && guide.phone_number && (
                     <a
                       href={`tel:${guide.phone_number}`}
-                      className="flex-1 py-2 bg-white border border-slate-200 hover:border-blue-400 text-slate-700 hover:text-blue-600 rounded-xl text-xs font-sans font-bold flex items-center justify-center gap-1.5 transition-all shadow-sm"
+                      className="flex-1 py-2 bg-white border border-slate-200 hover:border-emerald-400 text-slate-700 hover:text-emerald-600 rounded-xl text-xs font-sans font-bold flex items-center justify-center gap-1.5 transition-all shadow-sm"
                     >
                       <Phone className="w-3 h-3" />
                       <span>Call Support ({guide.phone_number})</span>
@@ -297,7 +297,7 @@ export default function SubscriptionDetail({
                       href={guide.url}
                       target="_blank"
                       rel="noreferrer noopener"
-                      className="flex-1 py-2 bg-white border border-slate-200 hover:border-blue-400 text-slate-700 hover:text-blue-600 rounded-xl text-xs font-sans font-bold flex items-center justify-center gap-1.5 transition-all shadow-sm"
+                      className="flex-1 py-2 bg-white border border-slate-200 hover:border-emerald-400 text-slate-700 hover:text-emerald-600 rounded-xl text-xs font-sans font-bold flex items-center justify-center gap-1.5 transition-all shadow-sm"
                     >
                       <MessageSquare className="w-3.5 h-3.5" />
                       <span>Open Live Chat</span>
@@ -334,13 +334,13 @@ export default function SubscriptionDetail({
               </span>
               
               {isPaidTier ? (
-                <span className="text-[8px] bg-blue-50 text-blue-600 border border-blue-200 font-sans font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">
+                <span className="text-[8px] bg-emerald-50 text-emerald-700 border border-emerald-200 font-sans font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">
                   PRO ACTIVE
                 </span>
               ) : (
                 <button 
                   onClick={onUpgradePrompt}
-                  className="text-[8px] bg-blue-600 hover:bg-blue-700 text-white font-sans font-bold px-2 py-1 rounded-full uppercase tracking-wider cursor-pointer shadow-sm"
+                  className="text-[8px] bg-emerald-600 hover:bg-emerald-700 text-white font-sans font-bold px-2 py-1 rounded-full uppercase tracking-wider cursor-pointer shadow-sm"
                 >
                   PRO UPGRADE
                 </button>
@@ -364,7 +364,7 @@ export default function SubscriptionDetail({
                   <select
                     value={selectedReason}
                     onChange={(e) => setSelectedReason(e.target.value)}
-                    className="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-xs font-sans text-slate-700 focus:outline-none focus:border-blue-400 cursor-pointer shadow-sm"
+                    className="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-xs font-sans text-slate-700 focus:outline-none focus:border-emerald-400 cursor-pointer shadow-sm"
                   >
                     {reasonsList.map((reason) => (
                       <option key={reason} value={reason}>{reason}</option>
@@ -375,7 +375,7 @@ export default function SubscriptionDetail({
                 <button
                   onClick={handleGenerateScript}
                   disabled={loadingScript}
-                  className="w-full py-2.5 bg-blue-600 hover:bg-blue-700 disabled:bg-slate-100 disabled:text-slate-400 text-white rounded-xl text-xs font-bold font-sans uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-md shadow-blue-600/10"
+                  className="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-100 disabled:text-slate-400 text-white rounded-xl text-xs font-bold font-sans uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-md shadow-emerald-600/10"
                 >
                   {loadingScript ? (
                     <>
@@ -409,7 +409,7 @@ export default function SubscriptionDetail({
 
                       {negotiationTips.length > 0 && (
                         <div className="bg-white p-3.5 rounded-xl border border-slate-150 space-y-1.5 text-left font-sans shadow-sm">
-                          <span className="text-[9px] font-bold text-blue-600 uppercase tracking-wider block">
+                          <span className="text-[9px] font-bold text-emerald-600 uppercase tracking-wider block">
                             {isUtility ? '🗣️ AUDITOR DISPUTE TIPS:' : (isTransactional ? '🗣️ BUDGET OPTIMIZATION TIPS:' : '🗣️ AUDITOR DISPUTE TIPS:')}
                           </span>
                           <ul className="list-disc list-inside text-[10px] text-slate-500 space-y-1 pl-1 leading-normal">
@@ -432,7 +432,7 @@ export default function SubscriptionDetail({
                 </p>
                 <button
                   onClick={onUpgradePrompt}
-                  className="px-4 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-[10px] font-bold uppercase tracking-wider transition-all cursor-pointer shadow-sm"
+                  className="px-4 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-[10px] font-bold uppercase tracking-wider transition-all cursor-pointer shadow-sm"
                 >
                   VIEW PLAN METRICS
                 </button>

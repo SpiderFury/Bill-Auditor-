@@ -219,7 +219,7 @@ export default function PlaidLinkSimulator({ userId, onSuccess, onClose }: Plaid
     <div className="bg-white rounded-2xl border border-slate-200 p-6 max-w-md w-full relative overflow-hidden font-sans text-left text-slate-600 shadow-2xl">
       <div className="flex items-center justify-between mb-6 pb-4 border-b border-slate-150">
         <div className="flex items-center gap-2">
-          <Shield className="w-4 h-4 text-blue-600" />
+          <Shield className="w-4 h-4 text-emerald-600" />
           <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
             {isConfigured ? 'PLAID SECURE CONNECTION' : 'SANDBOX INSTANCE LINK'}
           </span>
@@ -252,11 +252,11 @@ export default function PlaidLinkSimulator({ userId, onSuccess, onClose }: Plaid
 
             {checkingConfig ? (
               <div className="flex items-center justify-center py-6">
-                <Loader2 className="w-5 h-5 text-blue-600 animate-spin" />
+                <Loader2 className="w-5 h-5 text-emerald-600 animate-spin" />
               </div>
             ) : isConfigured ? (
               <div className="space-y-4 mb-2">
-                <div className="bg-slate-50 border border-slate-200 p-3 rounded-xl text-[10px] text-blue-600 flex items-start gap-2 font-sans shadow-inner">
+                <div className="bg-slate-50 border border-slate-200 p-3 rounded-xl text-[10px] text-emerald-600 flex items-start gap-2 font-sans shadow-inner">
                   <div>
                     <span className="font-bold block">PLAID ENDPOINT ACTIVE</span>
                     Valid client credentials loaded. Proceed to official sandbox authorization.
@@ -265,7 +265,7 @@ export default function PlaidLinkSimulator({ userId, onSuccess, onClose }: Plaid
 
                 <button
                   onClick={() => handleRealPlaidLink()}
-                  className="w-full py-2.5 bg-blue-600 hover:bg-blue-700 rounded-xl text-xs font-bold text-white uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer transition-colors shadow-sm"
+                  className="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 rounded-xl text-xs font-bold text-white uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer transition-colors shadow-sm"
                 >
                   <Shield className="w-4 h-4" />
                   Launch Official Plaid Link
@@ -274,7 +274,7 @@ export default function PlaidLinkSimulator({ userId, onSuccess, onClose }: Plaid
                 <div className="text-[9px] text-slate-400 text-center uppercase tracking-wider">or link a sandbox simulator profile</div>
               </div>
             ) : (
-              <div className="bg-slate-50 border border-slate-200 p-3 rounded-xl text-[10px] text-blue-600 flex items-start gap-2 font-sans shadow-inner">
+              <div className="bg-slate-50 border border-slate-200 p-3 rounded-xl text-[10px] text-emerald-600 flex items-start gap-2 font-sans shadow-inner">
                 <div>
                   <span className="font-bold block">SANDBOX SIMULATION ACTIVE</span>
                   Simulated bank sources link checking histories directly in local memory.
@@ -288,9 +288,9 @@ export default function PlaidLinkSimulator({ userId, onSuccess, onClose }: Plaid
                   <button
                     key={bank.name}
                     onClick={() => handleSelectBank(bank.name)}
-                    className="flex flex-col items-start p-3.5 bg-white hover:bg-slate-50 hover:border-blue-400 transition-all rounded-xl border border-slate-200 text-left cursor-pointer group shadow-sm"
+                    className="flex flex-col items-start p-3.5 bg-white hover:bg-slate-50 hover:border-emerald-400 transition-all rounded-xl border border-slate-200 text-left cursor-pointer group shadow-sm"
                   >
-                    <div className="w-10 h-10 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-center text-xs font-bold font-sans text-slate-600 group-hover:text-blue-600 group-hover:border-blue-200 group-hover:bg-blue-50/50 transition-colors mb-2.5 shrink-0 shadow-inner">
+                    <div className="w-10 h-10 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-center text-xs font-bold font-sans text-slate-600 group-hover:text-emerald-600 group-hover:border-emerald-200 group-hover:bg-emerald-50/50 transition-colors mb-2.5 shrink-0 shadow-inner">
                       {getBankInitials(bank.name)}
                     </div>
                     <span className="text-xs font-bold text-slate-850 font-sans">{bank.name}</span>
@@ -323,7 +323,7 @@ export default function PlaidLinkSimulator({ userId, onSuccess, onClose }: Plaid
               </div>
               <div>
                 <h4 className="text-xs font-bold uppercase text-slate-800 font-sans">{selectedBank}</h4>
-                <span className="text-[9px] uppercase font-bold text-blue-600 tracking-wider font-sans">Sandbox Authorize Gate</span>
+                <span className="text-[9px] uppercase font-bold text-emerald-600 tracking-wider font-sans">Sandbox Authorize Gate</span>
               </div>
             </div>
 
@@ -337,7 +337,7 @@ export default function PlaidLinkSimulator({ userId, onSuccess, onClose }: Plaid
                   required
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
-                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-sans text-slate-700 focus:outline-none focus:border-blue-400 shadow-inner"
+                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-sans text-slate-700 focus:outline-none focus:border-emerald-400 shadow-inner"
                 />
               </div>
 
@@ -350,13 +350,13 @@ export default function PlaidLinkSimulator({ userId, onSuccess, onClose }: Plaid
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-sans text-slate-700 focus:outline-none focus:border-blue-400 shadow-inner"
+                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-sans text-slate-700 focus:outline-none focus:border-emerald-400 shadow-inner"
                 />
               </div>
 
               <div className="bg-slate-50 border border-slate-200 p-3 rounded-xl text-[10px] text-slate-500 font-sans space-y-1 shadow-inner">
-                <span className="font-bold text-blue-600 uppercase">Sandbox Token Rules:</span>
-                <p>Use <code className="bg-slate-200 px-1 py-0.5 rounded text-blue-600 font-sans font-bold">user_good</code> to inject active mock subscriptions with price hikes.</p>
+                <span className="font-bold text-emerald-600 uppercase">Sandbox Token Rules:</span>
+                <p>Use <code className="bg-slate-200 px-1 py-0.5 rounded text-emerald-600 font-sans font-bold">user_good</code> to inject active mock subscriptions with price hikes.</p>
               </div>
 
               <div className="pt-2 flex gap-2">
@@ -369,7 +369,7 @@ export default function PlaidLinkSimulator({ userId, onSuccess, onClose }: Plaid
                 </button>
                 <button
                   type="submit"
-                  className="flex-1 py-2.5 bg-blue-600 hover:bg-blue-700 rounded-xl text-xs font-bold text-white uppercase tracking-wider flex items-center justify-center gap-1.5 cursor-pointer shadow-sm shadow-blue-600/10"
+                  className="flex-1 py-2.5 bg-emerald-600 hover:bg-emerald-700 rounded-xl text-xs font-bold text-white uppercase tracking-wider flex items-center justify-center gap-1.5 cursor-pointer shadow-sm shadow-emerald-600/10"
                 >
                   AUTHORIZE LINK
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -387,7 +387,7 @@ export default function PlaidLinkSimulator({ userId, onSuccess, onClose }: Plaid
             animate={{ opacity: 1 }}
           >
             <div className="relative mb-6">
-              <Loader2 className="w-10 h-10 text-blue-600 animate-spin" />
+              <Loader2 className="w-10 h-10 text-emerald-600 animate-spin" />
             </div>
             
             <h3 className="text-xs font-bold uppercase tracking-wide text-slate-800 mb-1">Securing Inbound Data Stream</h3>
@@ -397,7 +397,7 @@ export default function PlaidLinkSimulator({ userId, onSuccess, onClose }: Plaid
 
             <div className="w-full bg-slate-100 h-1 rounded-full overflow-hidden mt-6 max-w-xs border border-slate-200 shadow-inner">
               <motion.div 
-                className="bg-blue-600 h-full"
+                className="bg-emerald-600 h-full"
                 initial={{ width: '0%' }}
                 animate={{ width: '100%' }}
                 transition={{ duration: 6.8, ease: 'easeInOut' }}
@@ -413,7 +413,7 @@ export default function PlaidLinkSimulator({ userId, onSuccess, onClose }: Plaid
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
           >
-            <div className="w-12 h-12 bg-blue-50 border border-blue-200 rounded-full flex items-center justify-center mx-auto mb-4 text-blue-600 text-sm font-bold font-sans shadow-sm">
+            <div className="w-12 h-12 bg-emerald-50 border border-emerald-200 rounded-full flex items-center justify-center mx-auto mb-4 text-emerald-600 text-sm font-bold font-sans shadow-sm">
               OK
             </div>
 
@@ -431,7 +431,7 @@ export default function PlaidLinkSimulator({ userId, onSuccess, onClose }: Plaid
                 <span>SCAN SPAN:</span>
                 <span className="font-bold text-slate-700">6 Months History</span>
               </div>
-              <div className="flex justify-between pt-1.5 border-t border-slate-200 text-blue-600">
+              <div className="flex justify-between pt-1.5 border-t border-slate-200 text-emerald-600">
                 <span className="font-bold">SUBSCRIPTIONS FOUND:</span>
                 <span className="font-bold">{detectedCount}</span>
               </div>
@@ -439,7 +439,7 @@ export default function PlaidLinkSimulator({ userId, onSuccess, onClose }: Plaid
 
             <button
               onClick={handleComplete}
-              className="w-full py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold font-sans uppercase tracking-wider transition-colors flex items-center justify-center gap-1 cursor-pointer shadow-lg shadow-blue-600/10"
+              className="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold font-sans uppercase tracking-wider transition-colors flex items-center justify-center gap-1 cursor-pointer shadow-lg shadow-emerald-600/10"
             >
               LAUNCH DASHBOARD
               <ArrowRight className="w-3.5 h-3.5" />

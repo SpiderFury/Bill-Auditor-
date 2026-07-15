@@ -31,7 +31,7 @@ export default function ProfileModal({ user, accounts, onClose, onUpgradePrompt 
 
         {/* Profile Header */}
         <div className="flex items-center gap-3.5 border-b border-slate-150 pb-4 mt-2">
-          <div className="w-10 h-10 bg-slate-50 border border-slate-200 flex items-center justify-center text-blue-600 rounded-xl shrink-0 shadow-sm">
+          <div className="w-10 h-10 bg-slate-50 border border-slate-200 flex items-center justify-center text-emerald-600 rounded-xl shrink-0 shadow-sm">
             <UserIcon className="w-5 h-5" />
           </div>
           <div>
@@ -52,7 +52,7 @@ export default function ProfileModal({ user, accounts, onClose, onUpgradePrompt 
               <span className="text-[9px] font-bold text-slate-400 uppercase tracking-wider block">
                 Account Holder Name
               </span>
-              <div className="px-3 py-2 bg-slate-50 border border-slate-200 text-blue-600 font-bold font-sans rounded-xl shadow-inner">
+              <div className="px-3 py-2 bg-slate-50 border border-slate-200 text-emerald-600 font-bold font-sans rounded-xl shadow-inner">
                 {user.name}
               </div>
             </div>
@@ -77,8 +77,8 @@ export default function ProfileModal({ user, accounts, onClose, onUpgradePrompt 
               <div className="flex items-center gap-1.5">
                 {isPro ? (
                   <>
-                    <Sparkles className="w-3.5 h-3.5 text-blue-600" />
-                    <span className="text-blue-600 font-bold">PRO PAID TIER</span>
+                    <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
+                    <span className="text-emerald-600 font-bold">PRO PAID TIER</span>
                   </>
                 ) : (
                   <>
@@ -94,7 +94,7 @@ export default function ProfileModal({ user, accounts, onClose, onUpgradePrompt 
                     onClose();
                     onUpgradePrompt();
                   }}
-                  className="px-2.5 py-1 bg-blue-600 hover:bg-blue-700 text-white text-[9px] font-bold uppercase tracking-wider rounded-lg cursor-pointer transition-colors shadow-sm"
+                  className="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-700 text-white text-[9px] font-bold uppercase tracking-wider rounded-lg cursor-pointer transition-colors shadow-sm"
                 >
                   UPGRADE
                 </button>

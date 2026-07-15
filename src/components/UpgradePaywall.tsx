@@ -20,7 +20,7 @@ export default function UpgradePaywall({ onUpgradeComplete, onClose }: UpgradePa
 
       {/* Hero Banner Header */}
       <div className="bg-slate-50 p-6 border-b border-slate-200 text-center rounded-t-2xl">
-        <div className="inline-flex items-center gap-1.5 bg-blue-50 border border-blue-250 px-2.5 py-0.5 rounded-full text-[9px] font-bold text-blue-600 uppercase tracking-wider mb-3 font-sans">
+        <div className="inline-flex items-center gap-1.5 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full text-[9px] font-bold text-emerald-700 uppercase tracking-wider mb-3 font-sans">
           FLAT SUBSCRIPTION RATE
         </div>
         
@@ -55,7 +55,7 @@ export default function UpgradePaywall({ onUpgradeComplete, onClose }: UpgradePa
 
           {/* Paid Tier Highlights */}
           <div className="flex items-start gap-3 p-3 bg-slate-50 border border-slate-150 rounded-xl">
-            <div className="w-5 h-5 rounded-lg bg-blue-50 border border-blue-200 flex items-center justify-center text-blue-600 mt-0.5 shrink-0">
+            <div className="w-5 h-5 rounded-lg bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600 mt-0.5 shrink-0">
               <Check className="w-3.5 h-3.5 stroke-[3]" />
             </div>
             <div className="space-y-1">
@@ -64,8 +64,8 @@ export default function UpgradePaywall({ onUpgradeComplete, onClose }: UpgradePa
             </div>
           </div>
 
-          <div className="flex items-start gap-3 p-3 bg-slate-50 border border-blue-200 rounded-xl">
-            <div className="w-5 h-5 rounded-lg bg-blue-50 border border-blue-200 flex items-center justify-center text-blue-600 mt-0.5 shrink-0">
+          <div className="flex items-start gap-3 p-3 bg-slate-50 border border-emerald-200 rounded-xl">
+            <div className="w-5 h-5 rounded-lg bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600 mt-0.5 shrink-0">
               <Check className="w-3.5 h-3.5 stroke-[3]" />
             </div>
             <div className="space-y-1">
@@ -74,8 +74,8 @@ export default function UpgradePaywall({ onUpgradeComplete, onClose }: UpgradePa
             </div>
           </div>
 
-          <div className="flex items-start gap-3 p-3 bg-slate-50 border border-slate-150 rounded-xl">
-            <div className="w-5 h-5 rounded-lg bg-blue-50 border border-blue-200 flex items-center justify-center text-blue-600 mt-0.5 shrink-0">
+          <div className="flex items-start gap-3 p-3 bg-slate-50 border border-slate-150 rounded-xl bg-slate-100/30">
+            <div className="w-5 h-5 rounded-lg bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600 mt-0.5 shrink-0">
               <Check className="w-3.5 h-3.5 stroke-[3]" />
             </div>
             <div className="space-y-1">
@@ -88,7 +88,7 @@ export default function UpgradePaywall({ onUpgradeComplete, onClose }: UpgradePa
         {/* Upgrade Call-to-Action */}
         <button
           onClick={onUpgradeComplete}
-          className="w-full py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold font-sans uppercase tracking-wider flex items-center justify-center gap-1.5 cursor-pointer shadow-md shadow-blue-600/15"
+          className="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold font-sans uppercase tracking-wider flex items-center justify-center gap-1.5 cursor-pointer shadow-md shadow-emerald-600/15"
         >
           <span>UPGRADE SANDBOX SESSION — $9.00/MO</span>
           <ArrowRight className="w-3.5 h-3.5" />
