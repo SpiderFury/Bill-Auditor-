@@ -22,7 +22,7 @@ export default function AlertsManager({
     <div className="bg-[#121214] rounded-sm border border-zinc-800 p-5 font-sans space-y-4">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <span className="text-xs font-bold uppercase tracking-widest text-zinc-300 font-mono">Audit Trails & Logs</span>
+          <span className="text-xs font-bold uppercase tracking-widest text-zinc-300 font-mono">Price Alerts</span>
           <span className="text-[10px] bg-zinc-800 border border-zinc-700 text-zinc-400 px-1.5 py-0.5 rounded-sm font-mono font-bold">
             {unreadCount} NEW
           </span>

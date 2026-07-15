@@ -498,7 +498,7 @@ export default function App() {
               <h1 className="text-xs font-bold text-zinc-100 uppercase tracking-widest font-mono flex items-center gap-1.5">
                 BILL AUDITOR
                 <span className="text-[9px] bg-zinc-800 border border-zinc-700 text-zinc-400 px-1.5 py-0.5 rounded-sm font-mono font-bold uppercase tracking-wider">
-                  LEDGER V1
+                  SUBSCRIPTIONS V1
                 </span>
               </h1>
               <p className="text-[10px] text-zinc-500 font-mono">Precision Subscription Detection & Audit Copilot</p>
@@ -590,7 +590,7 @@ export default function App() {
               </div>
 
               <div>
-                <h3 className="text-sm font-bold text-zinc-100 uppercase tracking-widest font-mono">Audit Terminal Access</h3>
+                <h3 className="text-sm font-bold text-zinc-100 uppercase tracking-widest font-mono">Bill Auditor</h3>
                 <p className="text-[11px] text-zinc-500 mt-1 max-w-[280px] mx-auto leading-relaxed font-mono">
                   Log in securely to start auditing your transaction streams, managing AI software sprawl, and generating automated cancellation scripts.
                 </p>
@@ -709,7 +709,7 @@ export default function App() {
                           {/* Instructions card */}
                           <div className="bg-[#121214] text-zinc-300 rounded-sm p-6 border border-zinc-800 text-center space-y-3 relative overflow-hidden">
                             <span className="text-2xl block text-center">📋</span>
-                            <h4 className="text-xs font-bold uppercase tracking-wider font-mono text-zinc-200">Deep Audit Inspector</h4>
+                            <h4 className="text-xs font-bold uppercase tracking-wider font-mono text-zinc-200">Subscription Details</h4>
                             <p className="text-[11px] text-zinc-500 leading-relaxed max-w-[280px] mx-auto font-mono">
                               Select a detected subscription card in the pipeline list to view historical price shifts, cancellation instructions, and access the server-side Gemini AI script drafter.
                             </p>

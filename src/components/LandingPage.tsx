@@ -73,7 +73,7 @@ export default function LandingPage({ onTryDemo }: LandingPageProps) {
         </button>
       </div>
 
-      {/* Static Ledger Previews */}
+      {/* Static Subscription Previews */}
       <div className="space-y-4">
         <div className="flex items-center justify-between border-b border-zinc-800 pb-2">
           <span className="text-[10px] font-bold font-mono uppercase tracking-widest text-zinc-400">
@@ -171,7 +171,7 @@ export default function LandingPage({ onTryDemo }: LandingPageProps) {
           <TrendingUp className="w-4 h-4 text-[#d97706] shrink-0 mt-0.5" />
           <div>
             <div className="text-[10px] font-bold text-zinc-300 uppercase">Hike Protection</div>
-            <div className="text-[9px] text-zinc-500 mt-0.5 leading-relaxed">Monitors price shift deviations automatically across historical ledgers.</div>
+            <div className="text-[9px] text-zinc-500 mt-0.5 leading-relaxed">Monitors price shift deviations automatically across historical subscriptions.</div>
           </div>
         </div>
 

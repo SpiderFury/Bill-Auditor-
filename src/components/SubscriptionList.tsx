@@ -83,7 +83,7 @@ export default function SubscriptionList({ subscriptions, onSelect, selectedSubI
       {/* Monthly Summary Cards (Dashboard Header) */}
       <div className="grid grid-cols-2 gap-3">
         <div className="bg-[#121214] border border-zinc-800 rounded-sm p-4 text-left">
-          <span className="text-[9px] font-bold font-mono uppercase tracking-wider text-zinc-500">Committed Outflow (Est)</span>
+          <span className="text-[9px] font-bold font-mono uppercase tracking-wider text-zinc-500">Monthly Spending</span>
           <div className="flex items-baseline gap-1 mt-1">
             <span className="text-xl font-bold font-mono text-[#f4f4f6]">${totalMonthlySpend.toFixed(2)}</span>
             <span className="text-[10px] font-mono text-zinc-500">/mo</span>
@@ -95,7 +95,7 @@ export default function SubscriptionList({ subscriptions, onSelect, selectedSubI
         </div>
 
         <div className="bg-[#121214] border border-zinc-800 rounded-sm p-4 text-left">
-          <span className="text-[9px] font-bold font-mono uppercase tracking-wider text-zinc-500">AI Tool Redundancy</span>
+          <span className="text-[9px] font-bold font-mono uppercase tracking-wider text-zinc-500">AI Apps</span>
           <div className="flex items-baseline gap-1 mt-1">
             <span className="text-xl font-bold font-mono text-[#f4f4f6]">{aiToolsCount}</span>
             <span className="text-[10px] font-mono text-zinc-500">Active</span>
@@ -110,7 +110,7 @@ export default function SubscriptionList({ subscriptions, onSelect, selectedSubI
       {/* Categories & Filter Headers */}
       <div className="space-y-3">
         <div className="flex items-center justify-between">
-          <span className="text-xs font-bold font-mono uppercase tracking-widest text-zinc-300">Subscription Ledger</span>
+          <span className="text-xs font-bold font-mono uppercase tracking-widest text-zinc-300">Subscriptions</span>
           
           {/* Sorting Dropdown */}
           <div className="flex items-center gap-1.5 bg-[#121214] border border-zinc-800 px-2.5 py-1 rounded-sm">

@@ -53,7 +53,7 @@ export default function ManualTransactionAdder({ userId, onTransactionAdded }: M
   return (
     <div className="bg-[#121214] border border-zinc-800 p-5 rounded-sm font-sans space-y-3">
       <div className="flex items-center gap-1.5">
-        <span className="text-xs font-bold uppercase tracking-widest text-zinc-300 font-mono">Ledger Sandbox Console</span>
+        <span className="text-xs font-bold uppercase tracking-widest text-zinc-300 font-mono">Subscriptions Sandbox Console</span>
       </div>
       <p className="text-[10px] text-zinc-500 font-mono leading-relaxed">
         Test our rules-based clustering engine. Input raw descriptions with chronological intervals to see how they normalization-resolve.
@@ -135,7 +135,7 @@ export default function ManualTransactionAdder({ userId, onTransactionAdded }: M
           {loading ? (
             <>
               <Loader2 className="w-3.5 h-3.5 animate-spin" />
-              <span>SCANNING LEDGER MEMORY...</span>
+              <span>SCANNING SUBSCRIPTION MEMORY...</span>
             </>
           ) : success ? (
             <>
