@@ -16,11 +16,12 @@ interface SubscriptionListProps {
   subscriptions: DetectedSubscription[];
   onSelect: (sub: DetectedSubscription) => void;
   selectedSubId?: string;
+  negotiations?: any[];
 }
 
 type SortOption = 'amount-desc' | 'amount-asc' | 'date-asc' | 'name-asc';
 
-export default function SubscriptionList({ subscriptions, onSelect, selectedSubId }: SubscriptionListProps) {
+export default function SubscriptionList({ subscriptions, onSelect, selectedSubId, negotiations }: SubscriptionListProps) {
   const [activeCategory, setActiveCategory] = useState<string>('all');
   const [sortBy, setSortBy] = useState<SortOption>('amount-desc');
 
@@ -78,10 +79,17 @@ export default function SubscriptionList({ subscriptions, onSelect, selectedSubI
 
   const aiToolsCount = subscriptions.filter(s => s.category === 'ai_tools' && s.user_status !== 'cancelled' && s.user_status !== 'ignored').length;
 
+  const totalSavingsThisMonth = (negotiations || []).filter(n => {
+    if (!n.timestamp) return false;
+    const negDate = new Date(n.timestamp);
+    const now = new Date();
+    return negDate.getMonth() === now.getMonth() && negDate.getFullYear() === now.getFullYear();
+  }).reduce((sum, n) => sum + (n.savings_amount || 0), 0);
+
   return (
     <div className="space-y-5 font-sans">
       {/* Monthly Summary Cards (Dashboard Header) */}
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
         <div className="bg-white border border-slate-200 rounded-2xl p-4 text-left shadow-sm">
           <span className="text-[9px] font-bold font-sans uppercase tracking-wider text-slate-400">Monthly Spending</span>
           <div className="flex items-baseline gap-1 mt-1">
@@ -103,6 +111,18 @@ export default function SubscriptionList({ subscriptions, onSelect, selectedSubI
           <div className="flex items-center gap-1.5 mt-2.5 text-[9px] font-sans text-slate-500">
             <span className="w-1.5 h-1.5 bg-emerald-500 rounded-full" />
             <span>SaaS Sprawl Detector</span>
+          </div>
+        </div>
+
+        <div className="bg-white border border-slate-200 rounded-2xl p-4 text-left shadow-sm">
+          <span className="text-[9px] font-bold font-sans uppercase tracking-wider text-slate-400">Negotiation Savings</span>
+          <div className="flex items-baseline gap-1 mt-1">
+            <span className="text-xl font-bold font-sans text-emerald-600">${totalSavingsThisMonth.toFixed(2)}</span>
+            <span className="text-[10px] font-sans text-slate-400">/mo saved</span>
+          </div>
+          <div className="flex items-center gap-1.5 mt-2.5 text-[9px] font-sans text-slate-500">
+            <Sparkles className="w-3 h-3 text-emerald-500" />
+            <span>{(negotiations || []).length} Logged Runs</span>
           </div>
         </div>
       </div>

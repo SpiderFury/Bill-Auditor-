@@ -73,6 +73,7 @@ interface DbSchema {
   subscriptions: Record<string, any[]>;
   alerts: any[];
   feedback?: any[];
+  negotiations?: any[];
 }
 
 const initialDb: DbSchema = {
@@ -89,7 +90,8 @@ const initialDb: DbSchema = {
   transactions: {},
   subscriptions: {},
   alerts: [],
-  feedback: []
+  feedback: [],
+  negotiations: []
 };
 
 // Database utility functions
@@ -101,6 +103,9 @@ function loadDb(): DbSchema {
       if (!parsed.feedback) {
         parsed.feedback = [];
       }
+      if (!parsed.negotiations) {
+        parsed.negotiations = [];
+      }
       return parsed;
     } else if (process.env.VERCEL) {
       // On Vercel, if the /tmp file doesn't exist, load from the read-only workspace copy as seed
@@ -110,6 +115,9 @@ function loadDb(): DbSchema {
         const parsed = JSON.parse(raw);
         if (!parsed.feedback) {
           parsed.feedback = [];
+        }
+        if (!parsed.negotiations) {
+          parsed.negotiations = [];
         }
         // Write to /tmp so it can be updated in future requests
         try {
@@ -1479,4 +1487,75 @@ app.delete("/api/feedback/:id", (req, res) => {
   res.json({ success: true });
 });
 
+// 7. Negotiation Tracking API
+app.post("/api/negotiations", (req, res) => {
+  const { userId, subscriptionId, merchant, didCall, outcome, originalAmount, newAmount } = req.body;
+  const user_id = userId || "demo-user";
+
+  if (!subscriptionId || !merchant || outcome === undefined) {
+    return res.status(400).json({ error: "subscriptionId, merchant, and outcome are required" });
+  }
+
+  const db = loadDb();
+  if (!db.negotiations) {
+    db.negotiations = [];
+  }
+
+  // Calculate savings_amount
+  let savings_amount = 0;
+  const orig = Number(originalAmount) || 0;
+  const newAmt = Number(newAmount) || 0;
+
+  if (outcome === "Saved money") {
+    savings_amount = Math.max(0, orig - newAmt);
+  } else if (outcome === "Cancelled") {
+    savings_amount = orig;
+  }
+
+  const logEntry = {
+    id: `neg-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+    subscription_id: subscriptionId,
+    merchant,
+    did_call: !!didCall,
+    outcome,
+    original_amount: orig,
+    new_amount: outcome === "Saved money" ? newAmt : undefined,
+    savings_amount,
+    timestamp: new Date().toISOString(),
+    user_id
+  };
+
+  db.negotiations.push(logEntry);
+
+  // Update subscription in DB if it exists
+  if (db.subscriptions[user_id]) {
+    const subIndex = db.subscriptions[user_id].findIndex((sub) => sub.id === subscriptionId);
+    if (subIndex !== -1) {
+      if (outcome === "Saved money") {
+        db.subscriptions[user_id][subIndex].amount = newAmt;
+        if (!db.subscriptions[user_id][subIndex].price_history) {
+          db.subscriptions[user_id][subIndex].price_history = [];
+        }
+        db.subscriptions[user_id][subIndex].price_history.push({
+          date: new Date().toISOString().split('T')[0],
+          amount: newAmt
+        });
+      } else if (outcome === "Cancelled") {
+        db.subscriptions[user_id][subIndex].user_status = "cancelled";
+      }
+    }
+  }
+
+  saveDb(db);
+  res.json({ success: true, negotiation: logEntry });
+});
+
+app.get("/api/negotiations", (req, res) => {
+  const userId = req.query.userId as string || "demo-user";
+  const db = loadDb();
+  const userNegotiations = (db.negotiations || []).filter((n: any) => n.user_id === userId);
+  res.json({ success: true, negotiations: userNegotiations });
+});
+
 export default app;
+

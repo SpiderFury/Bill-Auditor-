@@ -39,6 +39,7 @@ export default function App() {
   const [accounts, setAccounts] = useState<LinkedAccount[]>([]);
   const [subscriptions, setSubscriptions] = useState<DetectedSubscription[]>([]);
   const [alerts, setAlerts] = useState<AlertNotification[]>([]);
+  const [negotiations, setNegotiations] = useState<any[]>([]);
   const [selectedSub, setSelectedSub] = useState<DetectedSubscription | null>(null);
 
   // UI state managers
@@ -204,23 +205,26 @@ export default function App() {
 
   const refreshData = async (userId: string) => {
     try {
-      const [accRes, subRes, alertRes, userRes] = await Promise.all([
+      const [accRes, subRes, alertRes, userRes, negRes] = await Promise.all([
         fetch(`/api/plaid/accounts?userId=${userId}`),
         fetch(`/api/subscriptions?userId=${userId}`),
         fetch(`/api/alerts?userId=${userId}`),
-        fetch(`/api/auth/current?userId=${encodeURIComponent(userId)}`)
+        fetch(`/api/auth/current?userId=${encodeURIComponent(userId)}`),
+        fetch(`/api/negotiations?userId=${userId}`)
       ]);
 
-      const [accData, subData, alertData, userData] = await Promise.all([
+      const [accData, subData, alertData, userData, negData] = await Promise.all([
         accRes.json(),
         subRes.json(),
         alertRes.json(),
-        userRes.json()
+        userRes.json(),
+        negRes.json()
       ]);
 
       setAccounts(accData.accounts || []);
       setSubscriptions(subData.subscriptions || []);
       setAlerts(alertData.alerts || []);
+      setNegotiations(negData.negotiations || []);
       if (userData.user) {
         setUser(userData.user);
       }
@@ -404,6 +408,7 @@ export default function App() {
         subscriptions={subscriptions} 
         onSelect={(sub) => setSelectedSub(sub)} 
         selectedSubId={selectedSub?.id}
+        negotiations={negotiations}
       />
 
       {/* 2. Plaid Linked Bank Sources */}
@@ -737,6 +742,7 @@ export default function App() {
                             onStatusUpdate={handleStatusUpdate}
                             onClose={() => setSelectedSub(null)}
                             onUpgradePrompt={() => setShowPaywall(true)}
+                            onNegotiationLogged={() => refreshData(user.id)}
                           />
                         </motion.div>
                       ) : (

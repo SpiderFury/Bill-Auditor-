@@ -25,6 +25,7 @@ interface SubscriptionDetailProps {
   onStatusUpdate: (subId: string, status: 'active' | 'flagged_unused' | 'cancelled' | 'ignored') => void;
   onClose?: () => void;
   onUpgradePrompt?: () => void;
+  onNegotiationLogged?: () => void;
 }
 
 const CANCEL_REASONS = [
@@ -58,7 +59,8 @@ export default function SubscriptionDetail({
   isPaidTier,
   onStatusUpdate,
   onClose,
-  onUpgradePrompt
+  onUpgradePrompt,
+  onNegotiationLogged
 }: SubscriptionDetailProps) {
   const { showAlert } = useCustomAlert();
   const isUtility = subscription.category === 'utilities';
@@ -74,6 +76,13 @@ export default function SubscriptionDetail({
   const [generatedScript, setGeneratedScript] = useState<string>('');
   const [negotiationTips, setNegotiationTips] = useState<string[]>([]);
   const [copied, setCopied] = useState(false);
+
+  // Negotiation Form state
+  const [showLogForm, setShowLogForm] = useState(false);
+  const [didCall, setDidCall] = useState(true);
+  const [negotiationOutcome, setNegotiationOutcome] = useState<'Saved money' | 'No change' | 'Cancelled' | 'Still pending'>('Saved money');
+  const [newAmount, setNewAmount] = useState('');
+  const [submittingOutcome, setSubmittingOutcome] = useState(false);
 
   // Fetch standard cancellation guides
   React.useEffect(() => {
@@ -96,6 +105,10 @@ export default function SubscriptionDetail({
     setGeneratedScript('');
     setNegotiationTips([]);
     setSelectedReason(subscription.category === 'utilities' ? UTILITY_REASONS[0] : (isTransactional ? TRANSACTIONAL_REASONS[0] : CANCEL_REASONS[0]));
+    setShowLogForm(false);
+    setNewAmount('');
+    setDidCall(true);
+    setNegotiationOutcome('Saved money');
   }, [subscription]);
 
   // Copy helper
@@ -130,6 +143,61 @@ export default function SubscriptionDetail({
       showAlert("AI failed to draft cancellation script. Check key.", { type: 'error', title: 'AI GENERATION ERROR' });
     } finally {
       setLoadingScript(false);
+    }
+  };
+
+  const handleSubmitOutcome = async () => {
+    if (negotiationOutcome === 'Saved money') {
+      const amt = parseFloat(newAmount);
+      if (isNaN(amt) || amt < 0) {
+        showAlert("Please enter a valid positive savings amount", { type: 'error', title: 'INVALID INPUT' });
+        return;
+      }
+      if (amt >= subscription.amount) {
+        showAlert("New amount must be less than current billing amount", { type: 'error', title: 'INVALID INPUT' });
+        return;
+      }
+    }
+
+    setSubmittingOutcome(true);
+    try {
+      const res = await fetch('/api/negotiations', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          userId,
+          subscriptionId: subscription.id,
+          merchant: subscription.merchant_normalized,
+          didCall,
+          outcome: negotiationOutcome,
+          originalAmount: subscription.amount,
+          newAmount: negotiationOutcome === 'Saved money' ? parseFloat(newAmount) : undefined
+        })
+      });
+      const data = await res.json();
+      if (data.success) {
+        showAlert(
+          negotiationOutcome === 'Saved money' 
+            ? `Successfully updated monthly rate! Saved $${(subscription.amount - parseFloat(newAmount)).toFixed(2)}/mo!` 
+            : `Outcome logged successfully!`, 
+          { type: 'success', title: 'NEGOTIATION LOGGED' }
+        );
+        setShowLogForm(false);
+        setNewAmount('');
+        if (negotiationOutcome === 'Cancelled') {
+          onStatusUpdate(subscription.id, 'cancelled');
+        }
+        if (onNegotiationLogged) {
+          onNegotiationLogged();
+        }
+      } else {
+        showAlert(data.error || "Failed to log outcome", { type: 'error', title: 'LOGGING ERROR' });
+      }
+    } catch (err) {
+      console.error(err);
+      showAlert("An unexpected error occurred while logging", { type: 'error', title: 'LOGGING ERROR' });
+    } finally {
+      setSubmittingOutcome(false);
     }
   };
 
@@ -419,6 +487,117 @@ export default function SubscriptionDetail({
                           </ul>
                         </div>
                       )}
+
+                      {/* Log Call Outcome Toggle & Form */}
+                      <div className="pt-3 border-t border-slate-150 space-y-3">
+                        <button
+                          type="button"
+                          onClick={() => setShowLogForm(!showLogForm)}
+                          className="w-full py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-bold font-sans uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-sm"
+                        >
+                          <span>{showLogForm ? 'Hide Outcome Form' : 'Log Call Outcome'}</span>
+                        </button>
+
+                        {showLogForm && (
+                          <div className="bg-white p-4 rounded-xl border border-slate-200 space-y-4 shadow-inner text-left">
+                            <span className="text-[10px] font-bold text-slate-800 uppercase tracking-wider block border-b border-slate-100 pb-1">
+                              Record Dispute Outcome
+                            </span>
+
+                            {/* Did you call? */}
+                            <div className="space-y-1.5">
+                              <label className="block text-[9px] font-bold text-slate-400 uppercase tracking-wider font-sans">
+                                Did you call the merchant?
+                              </label>
+                              <div className="flex gap-2">
+                                <button
+                                  type="button"
+                                  onClick={() => setDidCall(true)}
+                                  className={`flex-1 py-1.5 text-xs font-sans font-bold rounded-lg border transition-all ${
+                                    didCall
+                                      ? 'bg-emerald-50 border-emerald-400 text-emerald-700 shadow-sm'
+                                      : 'bg-white border-slate-200 text-slate-500 hover:bg-slate-50'
+                                  }`}
+                                >
+                                  Yes, I called
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => setDidCall(false)}
+                                  className={`flex-1 py-1.5 text-xs font-sans font-bold rounded-lg border transition-all ${
+                                    !didCall
+                                      ? 'bg-amber-50 border-amber-400 text-amber-700 shadow-sm'
+                                      : 'bg-white border-slate-200 text-slate-500 hover:bg-slate-50'
+                                  }`}
+                                >
+                                  No, other method
+                                </button>
+                              </div>
+                            </div>
+
+                            {/* Outcome dropdown */}
+                            <div className="space-y-1.5">
+                              <label className="block text-[9px] font-bold text-slate-400 uppercase tracking-wider font-sans">
+                                Negotiation Outcome
+                              </label>
+                              <select
+                                value={negotiationOutcome}
+                                onChange={(e) => setNegotiationOutcome(e.target.value as any)}
+                                className="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-xs font-sans text-slate-700 focus:outline-none focus:border-emerald-400 cursor-pointer shadow-sm"
+                              >
+                                <option value="Saved money">Saved money (reduced rate)</option>
+                                <option value="No change">No change (stuck with same rate)</option>
+                                <option value="Cancelled">Cancelled subscription entirely</option>
+                                <option value="Still pending">Still pending resolution</option>
+                              </select>
+                            </div>
+
+                            {/* New Amount (if saved money) */}
+                            {negotiationOutcome === 'Saved money' && (
+                              <div className="space-y-1.5">
+                                <label className="block text-[9px] font-bold text-slate-400 uppercase tracking-wider font-sans">
+                                  New monthly rate ($)
+                                </label>
+                                <div className="relative rounded-lg shadow-sm">
+                                  <div className="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none">
+                                    <span className="text-slate-400 text-xs font-sans">$</span>
+                                  </div>
+                                  <input
+                                    type="number"
+                                    step="0.01"
+                                    min="0"
+                                    max={subscription.amount}
+                                    placeholder="e.g. 45.00"
+                                    value={newAmount}
+                                    onChange={(e) => setNewAmount(e.target.value)}
+                                    className="w-full pl-6 pr-3 py-1.5 bg-white border border-slate-200 rounded-lg text-xs font-sans text-slate-700 focus:outline-none focus:border-emerald-400"
+                                  />
+                                </div>
+                                <span className="text-[8px] text-slate-400 font-sans block">
+                                  Current billing rate is ${subscription.amount.toFixed(2)}. Enter the negotiated new rate.
+                                </span>
+                              </div>
+                            )}
+
+                            {/* Submit button */}
+                            <button
+                              type="button"
+                              onClick={handleSubmitOutcome}
+                              disabled={submittingOutcome}
+                              className="w-full py-2 bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-100 disabled:text-slate-400 text-white rounded-xl text-xs font-bold font-sans uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-md shadow-emerald-600/10"
+                            >
+                              {submittingOutcome ? (
+                                <>
+                                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                                  <span>Logging outcome...</span>
+                                </>
+                              ) : (
+                                <span>Submit Call Outcome</span>
+                              )}
+                            </button>
+                          </div>
+                        )}
+                      </div>
                     </motion.div>
                   )}
                 </AnimatePresence>

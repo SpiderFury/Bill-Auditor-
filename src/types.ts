@@ -83,3 +83,16 @@ export interface Feedback {
   userEmail?: string;
 }
 
+export interface NegotiationLog {
+  id: string;
+  subscription_id: string;
+  merchant: string;
+  did_call: boolean;
+  outcome: 'Saved money' | 'No change' | 'Cancelled' | 'Still pending';
+  original_amount: number;
+  new_amount?: number;
+  savings_amount: number;
+  timestamp: string;
+  user_id: string;
+}
+
