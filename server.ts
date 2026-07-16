@@ -62,7 +62,9 @@ const PORT = 3000;
 app.use(express.json());
 
 // Persistent JSON Data Store file
-const DB_FILE = path.join(process.cwd(), "data_store.json");
+const DB_FILE = process.env.VERCEL
+  ? path.join("/tmp", "data_store.json")
+  : path.join(process.cwd(), "data_store.json");
 
 // Define Initial Database Seed Structure
 interface DbSchema {
@@ -101,6 +103,23 @@ function loadDb(): DbSchema {
         parsed.feedback = [];
       }
       return parsed;
+    } else if (process.env.VERCEL) {
+      // On Vercel, if the /tmp file doesn't exist, load from the read-only workspace copy as seed
+      const seedFile = path.join(process.cwd(), "data_store.json");
+      if (fs.existsSync(seedFile)) {
+        const raw = fs.readFileSync(seedFile, "utf-8");
+        const parsed = JSON.parse(raw);
+        if (!parsed.feedback) {
+          parsed.feedback = [];
+        }
+        // Write to /tmp so it can be updated in future requests
+        try {
+          fs.writeFileSync(DB_FILE, JSON.stringify(parsed, null, 2), "utf-8");
+        } catch (wErr) {
+          console.error("Error writing seed database to /tmp:", wErr);
+        }
+        return parsed;
+      }
     }
   } catch (err) {
     console.error("Error loading database, resetting to initial state:", err);
